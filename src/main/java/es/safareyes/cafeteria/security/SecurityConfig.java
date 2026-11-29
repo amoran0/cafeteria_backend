@@ -38,8 +38,10 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain cadenaApi(HttpSecurity http,
                                   UsuarioService service,
-                                  JWTService jwtService,
-                                  @Value("${integracion.api-key}") String apiKey) throws Exception {
+                                  JWTService jwtService
+                                  // TODO integración: descomentar al crear ApiKeyFilter (y añadir la clave al .env)
+                                  // , @Value("${integracion.api-key}") String apiKey
+                                  ) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -52,8 +54,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*").permitAll()
 
-                        // INTEGRACIÓN: sin JWT; la cabecera X-API-KEY la comprueba ApiKeyFilter
-                        .requestMatchers("/api/v1/integracion/**").permitAll()
+                        // TODO integración: sin JWT; la cabecera X-API-KEY la comprueba ApiKeyFilter
+                        // .requestMatchers("/api/v1/integracion/**").permitAll()
 
                         // ADMIN o BARISTA: agotar/reponer y hacer avanzar los pedidos
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/categorias/*/disponibilidad").hasAnyRole("ADMIN", "BARISTA")
@@ -86,8 +88,9 @@ public class SecurityConfig {
                         .accessDeniedHandler((peticion, respuesta, ex) -> responder(peticion, respuesta,
                                 HttpStatus.FORBIDDEN, "Acceso denegado",
                                 "Tu rol no tiene permiso para esta operación")))
-                .addFilterBefore(new ApiKeyFilter(apiKey),
-                                 UsernamePasswordAuthenticationFilter.class)
+                // TODO integración: descomentar al crear ApiKeyFilter
+                // .addFilterBefore(new ApiKeyFilter(apiKey),
+                //                  UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(new JWTFilter(jwtService, service),
                                  UsernamePasswordAuthenticationFilter.class)
                 .build();

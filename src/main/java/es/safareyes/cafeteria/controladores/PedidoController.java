@@ -10,7 +10,6 @@ import es.safareyes.cafeteria.modelos.EstadoPedido;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -28,7 +27,6 @@ public class PedidoController {
 
     /** @AuthenticationPrincipal: el usuario del token, que deja el JWTFilter en el SecurityContext */
     @PostMapping
-    @PreAuthorize("hasAnyRole('BARISTA', 'CLIENTE')")
     public ResponseEntity<PedidoResponseDto> crear(@Valid @RequestBody PedidoRequestDto dto,
                                                    @AuthenticationPrincipal Usuario usuario) {
         PedidoResponseDto creado = pedidoService.crear(dto, usuario);
@@ -56,7 +54,6 @@ public class PedidoController {
     }
 
     @PatchMapping("/{id}/estado")
-    @PreAuthorize("hasAnyRole('ADMIN', 'BARISTA')")
     public PedidoResponseDto cambiarEstado(@PathVariable UUID id,
                                            @Valid @RequestBody EstadoPedidoRequestDto dto) {
         return pedidoService.cambiarEstado(id, dto.estado());

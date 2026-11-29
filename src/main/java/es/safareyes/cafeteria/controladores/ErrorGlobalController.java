@@ -12,7 +12,6 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -59,15 +58,12 @@ public class ErrorGlobalController {
     }
 
     /**
-     * 403 dentro de controladores y servicios: @PreAuthorize (AuthorizationDeniedException) o recurso ajeno
-     * (un cliente pide un pedido que no es suyo). Los 403 de las reglas por ruta los responde SecurityConfig.
+     * 403 lanzado por los servicios: recurso ajeno (un cliente pide un pedido que no es suyo).
+     * Los 403 por rol (reglas por ruta) los responde SecurityConfig.
      */
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail accesoDenegado(AccessDeniedException e) {
-        String detalle = e instanceof AuthorizationDeniedException
-                ? "Tu rol no tiene permiso para esta operación"
-                : e.getMessage();
-        return construir(HttpStatus.FORBIDDEN, "Acceso denegado", detalle);
+        return construir(HttpStatus.FORBIDDEN, "Acceso denegado", e.getMessage());
     }
 
     /** Lo lanzan los servicios con mensajes propios (p. ej. límites de los informes) */

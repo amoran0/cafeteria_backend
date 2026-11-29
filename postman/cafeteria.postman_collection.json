@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Cafetería API",
-    "description": "Los 16 endpoints de negocio (sección 5.6 del PDF): por cada uno, un caso de éxito y 2 errores forzados (salvo GET /categorias, que no admite errores).\n\nUsa los datos de db/cafeteria.sql: ejecuta el script antes para partir de un estado limpio.\nPensada para ejecutarse en orden con el Collection Runner: algunas peticiones guardan ids (productoId, pedidoId, cuponCodigo...) que usan las siguientes.\nSeguridad con JWT: ejecuta primero la carpeta '0. Usuarios y seguridad'. El login de ADMIN guarda {{token}} y la colección lo envía en todas las peticiones (Authorization: Bearer {{token}}).\nUsuarios del script: gerencia@cafeteria.com / admin123 (ADMIN), marcos.barista@cafeteria.com / barista123 (BARISTA), clientes / cliente123.",
+    "description": "Los 16 endpoints de negocio (sección 5.6 del PDF): por cada uno, un caso de éxito y 2 errores forzados (salvo GET /categorias, que no admite errores).\n\nUsa los datos de db/cafeteria.sql: ejecuta el script antes para partir de un estado limpio.\nPensada para ejecutarse en orden con el Collection Runner: algunas peticiones guardan ids (productoId, pedidoId, cuponCodigo...) que usan las siguientes.\nSeguridad con JWT: ejecuta primero la carpeta '1. Seguridad'. El login de ADMIN guarda {{token}} y la colección lo envía en todas las peticiones (Authorization: Bearer {{token}}).\nUsuarios del script: gerencia@cafeteria.com / admin123 (ADMIN), marcos.barista@cafeteria.com / barista123 (BARISTA), clientes / cliente123.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -178,43 +178,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "integración sin cabecera X-API-KEY → 401",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/integracion/cupones",
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 401', () => pm.response.to.have.status(401));",
-                  "pm.test('Error en formato ProblemDetail', () => pm.expect(pm.response.json()).to.include.keys('title', 'status', 'detail', 'instance'));"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -223,7 +186,7 @@
       "description": "Endpoints 1 a 6: carta con filtros (RF-02), detalle con alérgenos, alta, modificación, disponibilidad y baja lógica (RN-01).",
       "item": [
         {
-          "name": "[1] carta paginada y ordenada",
+          "name": "carta paginada y ordenada",
           "request": {
             "method": "GET",
             "header": [],
@@ -259,7 +222,7 @@
           ]
         },
         {
-          "name": "[1] carta ordenada por campo inexistente → 400",
+          "name": "carta ordenada por campo inexistente → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -285,7 +248,7 @@
           ]
         },
         {
-          "name": "[1] carta precioMaximo no numérico → 400",
+          "name": "carta precioMaximo no numérico → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -311,7 +274,7 @@
           ]
         },
         {
-          "name": "[2] detalle con alérgenos",
+          "name": "detalle con alérgenos",
           "request": {
             "method": "GET",
             "header": [],
@@ -336,7 +299,7 @@
           ]
         },
         {
-          "name": "[2] RN-01 · detalle del té rojo (dado de baja en el script) → 404",
+          "name": "RN-01 · detalle del té rojo (dado de baja en el script) → 404",
           "request": {
             "method": "GET",
             "header": [],
@@ -362,7 +325,7 @@
           ]
         },
         {
-          "name": "[2] detalle id mal formado → 400",
+          "name": "detalle id mal formado → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -388,7 +351,7 @@
           ]
         },
         {
-          "name": "[3] crear producto → 201",
+          "name": "crear producto → 201",
           "request": {
             "method": "POST",
             "header": [
@@ -425,7 +388,7 @@
           ]
         },
         {
-          "name": "[3] sin nombre → 400",
+          "name": "sin nombre → 400",
           "request": {
             "method": "POST",
             "header": [
@@ -466,7 +429,7 @@
           ]
         },
         {
-          "name": "[3] categoría inexistente → 404",
+          "name": "categoría inexistente → 404",
           "request": {
             "method": "POST",
             "header": [
@@ -506,7 +469,7 @@
           ]
         },
         {
-          "name": "[4] modificar producto",
+          "name": "modificar producto",
           "request": {
             "method": "PUT",
             "header": [
@@ -545,7 +508,7 @@
           ]
         },
         {
-          "name": "[4] modificar solo el precio (el resto se conserva)",
+          "name": "modificar solo el precio (el resto se conserva)",
           "request": {
             "method": "PUT",
             "header": [
@@ -584,7 +547,7 @@
           ]
         },
         {
-          "name": "[4] producto inexistente → 404",
+          "name": "producto inexistente → 404",
           "request": {
             "method": "PUT",
             "header": [
@@ -624,7 +587,7 @@
           ]
         },
         {
-          "name": "[4] precioVenta negativo → 400",
+          "name": "precioVenta negativo → 400",
           "request": {
             "method": "PUT",
             "header": [
@@ -659,7 +622,7 @@
           ]
         },
         {
-          "name": "[5] agotar producto",
+          "name": "agotar producto",
           "request": {
             "method": "PATCH",
             "header": [
@@ -694,7 +657,7 @@
           ]
         },
         {
-          "name": "[5] disponibilidad valor no booleano → 400",
+          "name": "disponibilidad valor no booleano → 400",
           "request": {
             "method": "PATCH",
             "header": [
@@ -734,7 +697,7 @@
           ]
         },
         {
-          "name": "[5] disponibilidad de producto inexistente → 404",
+          "name": "disponibilidad de producto inexistente → 404",
           "request": {
             "method": "PATCH",
             "header": [
@@ -774,7 +737,7 @@
           ]
         },
         {
-          "name": "[6] RN-01 · baja lógica → 204",
+          "name": "RN-01 · baja lógica → 204",
           "request": {
             "method": "DELETE",
             "header": [],
@@ -794,7 +757,7 @@
           ]
         },
         {
-          "name": "[6] RN-01 · producto ya dado de baja → 404",
+          "name": "RN-01 · producto ya dado de baja → 404",
           "request": {
             "method": "DELETE",
             "header": [],
@@ -820,7 +783,7 @@
           ]
         },
         {
-          "name": "[6] producto con token CLIENTE → 403",
+          "name": "producto con token CLIENTE → 403",
           "request": {
             "method": "DELETE",
             "header": [],
@@ -857,7 +820,7 @@
       "description": "Endpoints 7 y 8: listado y agotar/reponer una categoría entera (RF-03).",
       "item": [
         {
-          "name": "[7] listar categorías",
+          "name": "listar categorías",
           "request": {
             "method": "GET",
             "header": [],
@@ -882,7 +845,7 @@
           ]
         },
         {
-          "name": "[8] agotar categoría Zumos",
+          "name": "agotar categoría Zumos",
           "request": {
             "method": "PATCH",
             "header": [
@@ -917,7 +880,7 @@
           ]
         },
         {
-          "name": "[8] categoría inexistente → 404",
+          "name": "categoría inexistente → 404",
           "request": {
             "method": "PATCH",
             "header": [
@@ -957,7 +920,7 @@
           ]
         },
         {
-          "name": "[8] id mal formado → 400",
+          "name": "id mal formado → 400",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1003,7 +966,7 @@
       "description": "Endpoints 13 y 14: crear y validar cupones (RN-06). Van antes de pedidos.",
       "item": [
         {
-          "name": "[13] crear cupón porcentaje → 201",
+          "name": "crear cupón porcentaje → 201",
           "request": {
             "method": "POST",
             "header": [
@@ -1047,7 +1010,7 @@
           ]
         },
         {
-          "name": "[13] código duplicado (en minúsculas) → 409",
+          "name": "código duplicado (en minúsculas) → 409",
           "request": {
             "method": "POST",
             "header": [
@@ -1096,7 +1059,7 @@
           ]
         },
         {
-          "name": "[13] sin código → 400",
+          "name": "sin código → 400",
           "request": {
             "method": "POST",
             "header": [
@@ -1136,7 +1099,7 @@
           ]
         },
         {
-          "name": "[14] RN-06 · validar CAFEMATIN con subtotal 10 → 200",
+          "name": "RN-06 · validar CAFEMATIN con subtotal 10 → 200",
           "request": {
             "method": "POST",
             "header": [
@@ -1175,7 +1138,7 @@
           ]
         },
         {
-          "name": "[14] RN-06 · cupón caducado (DULCE20) → 422",
+          "name": "RN-06 · cupón caducado (DULCE20) → 422",
           "request": {
             "method": "POST",
             "header": [
@@ -1215,7 +1178,7 @@
           ]
         },
         {
-          "name": "[14] RN-06 · cupón inexistente → 404",
+          "name": "RN-06 · cupón inexistente → 404",
           "request": {
             "method": "POST",
             "header": [
@@ -1261,7 +1224,7 @@
       "description": "Endpoints 9 a 12: crear, detalle, listado y cambio de estado (RN-03 a RN-09).",
       "item": [
         {
-          "name": "[9] crear pedido con cupón → 201",
+          "name": "crear pedido con cupón → 201",
           "request": {
             "method": "POST",
             "header": [
@@ -1322,7 +1285,7 @@
           ]
         },
         {
-          "name": "[9] RN-04 · 15 + 10 del mismo producto (suma 25) → 422",
+          "name": "RN-04 · 15 + 10 del mismo producto (suma 25) → 422",
           "request": {
             "method": "POST",
             "header": [
@@ -1372,7 +1335,7 @@
           ]
         },
         {
-          "name": "[9] dniSocio con letra incorrecta → 400 (@DniValido)",
+          "name": "dniSocio con letra incorrecta → 400 (@DniValido)",
           "request": {
             "method": "POST",
             "header": [
@@ -1417,7 +1380,7 @@
           ]
         },
         {
-          "name": "[9] pedido con token ADMIN → 403",
+          "name": "pedido con token ADMIN → 403",
           "request": {
             "method": "POST",
             "header": [
@@ -1462,7 +1425,7 @@
           ]
         },
         {
-          "name": "[10] detalle del pedido creado",
+          "name": "detalle del pedido creado",
           "request": {
             "method": "GET",
             "header": [],
@@ -1487,7 +1450,7 @@
           ]
         },
         {
-          "name": "[10] detalle inexistente → 404",
+          "name": "detalle inexistente → 404",
           "request": {
             "method": "GET",
             "header": [],
@@ -1513,7 +1476,7 @@
           ]
         },
         {
-          "name": "[10] pedido ajeno con token CLIENTE → 403",
+          "name": "pedido ajeno con token CLIENTE → 403",
           "request": {
             "method": "GET",
             "header": [],
@@ -1544,7 +1507,7 @@
           ]
         },
         {
-          "name": "[11] listar combinando filtros y paginación",
+          "name": "listar combinando filtros y paginación",
           "request": {
             "method": "GET",
             "header": [],
@@ -1565,7 +1528,7 @@
           ]
         },
         {
-          "name": "[11] pedidos sin token → 401",
+          "name": "pedidos sin token → 401",
           "request": {
             "method": "GET",
             "header": [],
@@ -1589,7 +1552,7 @@
           ]
         },
         {
-          "name": "[11] listar estado inválido → 400",
+          "name": "listar estado inválido → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -1615,7 +1578,7 @@
           ]
         },
         {
-          "name": "[12] RN-08 · PENDIENTE → LISTO (salta un paso) → 422",
+          "name": "RN-08 · PENDIENTE → LISTO (salta un paso) → 422",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1655,7 +1618,7 @@
           ]
         },
         {
-          "name": "[12] RN-08 · PENDIENTE → EN_PREPARACION → 200",
+          "name": "RN-08 · PENDIENTE → EN_PREPARACION → 200",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1690,7 +1653,7 @@
           ]
         },
         {
-          "name": "[12] pedido inexistente → 404",
+          "name": "pedido inexistente → 404",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1736,7 +1699,7 @@
       "description": "Endpoints 15 y 16: ventas del día y productos más vendidos (RN-10).",
       "item": [
         {
-          "name": "[15] RN-10 · ventas del 04/10/2026",
+          "name": "RN-10 · ventas del 04/10/2026",
           "request": {
             "method": "GET",
             "header": [],
@@ -1761,7 +1724,7 @@
           ]
         },
         {
-          "name": "[15] ventas sin fecha → 400",
+          "name": "ventas sin fecha → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -1787,7 +1750,7 @@
           ]
         },
         {
-          "name": "[15] informe con token BARISTA → 403",
+          "name": "informe con token BARISTA → 403",
           "request": {
             "method": "GET",
             "header": [],
@@ -1817,7 +1780,7 @@
           ]
         },
         {
-          "name": "[16] RN-10 · productos más vendidos en octubre",
+          "name": "RN-10 · productos más vendidos en octubre",
           "request": {
             "method": "GET",
             "header": [],
@@ -1842,7 +1805,7 @@
           ]
         },
         {
-          "name": "[16] productos-top límite 0 → 400",
+          "name": "productos-top límite 0 → 400",
           "request": {
             "method": "GET",
             "header": [],
@@ -1868,7 +1831,7 @@
           ]
         },
         {
-          "name": "[16] productos-top hasta anterior a desde → 400",
+          "name": "productos-top hasta anterior a desde → 400",
           "request": {
             "method": "GET",
             "header": [],

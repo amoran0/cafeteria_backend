@@ -1,4 +1,6 @@
- 
+-- Todo se crea en el esquema que usa la aplicación (DB_SCHEMA en el .env)
+CREATE SCHEMA IF NOT EXISTS cafeteria;
+SET search_path TO cafeteria;
 
 DROP TABLE IF EXISTS pedido_producto, pedido_cupon, pedido, descuento, cupon,
     producto_alergeno, alergeno, producto, categoria, cliente, usuario CASCADE;
