@@ -41,7 +41,7 @@ public class UsuarioService implements UserDetailsService {
 
     /** Alta de un usuario CLIENTE y de su ficha de cliente de la cafetería, en la misma transacción */
     @Transactional
-    public void guardarUsuario(UsuarioDTO dto) {
+    public LoginResponse guardarUsuario(UsuarioDTO dto) {
         if (!dto.password().equals(dto.confirmPassword()))
             throw new ReglaNegocioException("Las contraseñas no coinciden");
         if (repository.existsByMailIgnoreCase(dto.email()))
@@ -60,6 +60,9 @@ public class UsuarioService implements UserDetailsService {
         ficha.setUsuario(usuarioGuardar);
         ficha.setMail(usuarioGuardar.getMail());
         clienteRepositorio.save(ficha);
+
+        // devuelve el token para que quede logueado tras registrarse
+        return new LoginResponse(jwtService.generar(usuarioGuardar));
     }
 
     public LoginResponse login(LoginDto dto) {

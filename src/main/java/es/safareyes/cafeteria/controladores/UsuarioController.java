@@ -6,6 +6,7 @@ import es.safareyes.cafeteria.dtos.request.UsuarioDTO;
 import es.safareyes.cafeteria.servicios.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,8 +17,9 @@ public class UsuarioController {
     private UsuarioService service;
 
     @PostMapping("/registro")
-    public void registrarUsuario(@Valid @RequestBody UsuarioDTO dto) {
-        service.guardarUsuario(dto);
+    @ResponseStatus(HttpStatus.CREATED)
+    public LoginResponse registrarUsuario(@Valid @RequestBody UsuarioDTO dto) {
+        return service.guardarUsuario(dto);
     }
 
     @PostMapping("/login")
