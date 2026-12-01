@@ -16,6 +16,8 @@ public interface ProductoCartaVista {
 
     Boolean getDisponible();
 
+    String getImagenUrl();
+
     CategoriaView getCategoria();
 
     interface CategoriaView {

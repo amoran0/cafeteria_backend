@@ -27,6 +27,7 @@ CREATE TABLE producto (
     disponible BOOLEAN DEFAULT TRUE,        -- agotado / disponible
     activa BOOLEAN DEFAULT TRUE,            -- baja lógica, RN-01
     iva DECIMAL,
+    imagen_url VARCHAR(500),               -- URL de la imagen (Cloudinary, Supabase...)
 
     FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria)
 );

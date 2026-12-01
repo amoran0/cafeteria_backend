@@ -14,6 +14,7 @@ public record ProductoResponseDto(
         Boolean disponible,
         Boolean activa,
         BigDecimal iva,
+        String imagenUrl,
         List<AlergenoDto> alergenos
 ) {
     public record AlergenoDto(UUID id, String nombre) {

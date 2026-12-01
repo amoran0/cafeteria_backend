@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import org.hibernate.validator.constraints.URL;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -25,6 +26,8 @@ public record ProductoActualizacionDto(
         Boolean disponible,
         Boolean activa,
         BigDecimal iva,
+        @Size(max = 500, message = "La URL de la imagen no puede superar los 500 caracteres")
+        @URL(message = "La URL de la imagen no es válida") String imagenUrl,
         List<UUID> alergenosIds
 ) {
 }

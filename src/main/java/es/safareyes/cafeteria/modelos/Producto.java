@@ -47,6 +47,10 @@ public class Producto {
     @Column(name = "iva")
     private BigDecimal iva;
 
+    // URL pública de la imagen subida desde el front (Cloudinary, Supabase...)
+    @Column(name = "imagen_url")
+    private String imagenUrl;
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "producto_alergeno",
