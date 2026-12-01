@@ -44,12 +44,12 @@ public class JWTService {
                 .expiresAt(ahora.plus(minutos, ChronoUnit.MINUTES))
                 .subject(usuario.getMail())
                 .claim("rol", usuario.getRol().name())
-                .claim("nombre", usuario.getMail())   // el email es el nombre de usuario
+                .claim("nombre", usuario.getMail())
                 .build();
         return codificador.encode(JwtEncoderParameters.from(contenido)).getTokenValue();
     }
 
     public Jwt validar(String token) {
-        return decodificador.decode(token);   // lanza JwtException si el token es falso o ha caducado
+        return decodificador.decode(token);
     }
 }

@@ -20,10 +20,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface IPedidoRepositorio extends JpaRepository<Pedido, UUID> {
 
-    /**
-     * Q8 (endpoint 10, GET /api/v1/pedidos/{id}): trae el pedido con sus líneas, el producto de cada línea y el cupón
-     * en una sola consulta con JOIN, en vez de 1 consulta para las líneas + 1 por cada producto (problema N+1).
-     */
+    // Q8: líneas, productos y cupón en una sola consulta (evita el N+1)
     @Override
     @EntityGraph(attributePaths = {"lineas", "lineas.producto", "cupon"})
     Optional<Pedido> findById(UUID id);
@@ -48,18 +45,13 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, UUID> {
                                       @Param("hasta") LocalDateTime hasta,
                                       Pageable pageable);
 
-    /** RN-09: pedidos creados desde el inicio del día */
+    // RN-09: número de turno
     long countByFechaGreaterThanEqual(LocalDateTime inicioDia);
 
-    /** RN-06: usos de un cupón (los pedidos cancelados no cuentan, RN-08) */
+    // RN-06: usos del cupón sin contar los cancelados
     long countByCupon_IdCuponAndEstadoNot(UUID idCupon, EstadoPedido estado);
 
-    /**
-     * RF-07 / RN-10 (Q3): ventas de un día con SQL nativo. Solo cuentan los pedidos ENTREGADO.
-     * DATE_TRUNC('day', fecha) quita la hora para comparar con el día pedido y COALESCE devuelve 0
-     * en lugar de null cuando ese día no hay ventas. Los alias van entre comillas para que PostgreSQL
-     * respete las mayúsculas y coincidan con los getters de VentasPorDiaDto.
-     */
+    // RN-10 (Q3): ventas del día; COALESCE devuelve 0 si no hay ventas
     @Query(value = """
         SELECT COUNT(*)                          AS "numeroPedidos",
                COALESCE(SUM(total), 0)           AS "total",

@@ -7,10 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Ficha de cliente de la cafetería. Se crea al registrarse; nombre y DNI son opcionales
- * (el DNI solo hace falta para el descuento de socio de FitZone).
- */
 @Entity
 @Table(name = "cliente")
 @Getter

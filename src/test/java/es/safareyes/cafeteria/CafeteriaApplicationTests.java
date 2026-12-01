@@ -34,11 +34,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Comprueba cada consulta de los repositorios contra la BD real (datos de db/cafeteria.sql).
- * Cada test va en una transacción que se deshace al terminar, así que el UPDATE de RF-03 no deja cambios.
- * Los pedidos del 04/10/2026 son fijos en el script: 10 pedidos, 6 ENTREGADO por 42,68 €.
- */
+// Contra la BD real con los datos de db/cafeteria.sql; cada test se deshace al terminar
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class CafeteriaApplicationTest {
@@ -89,7 +85,7 @@ class CafeteriaApplicationTest {
 
     // PRODUCTOS
 
-    // Q7 · GET /api/v1/productos sin filtros: solo los productos activos (RN-01)
+    // Q7: GET /api/v1/productos sin filtros: solo los productos activos (RN-01)
     @Test
     void cartaSinFiltrosSoloActivos() {
         Page<Producto> carta = productoRepositorio.findAll(
@@ -99,7 +95,7 @@ class CafeteriaApplicationTest {
         assertThat(carta.getContent()).hasSize(10).allMatch(Producto::getActiva);
     }
 
-    // Q7 · filtros combinables: categoría, texto, precio máximo y excluir un alérgeno
+    // Q7: filtros combinables: categoría, texto, precio máximo y excluir un alérgeno
     @Test
     void cartaConFiltros() {
         assertThat(productoRepositorio.count(ProductoSpecifications.carta(CAT_BOLLERIA, null, null, null, null)))
@@ -114,7 +110,7 @@ class CafeteriaApplicationTest {
         assertThat(baratos).isNotEmpty().allMatch(p -> p.getPrecioVenta().compareTo(maximo) <= 0);
     }
 
-    // Q5 · la carta devuelta con la proyección ProductoCartaView, paginada y ordenada por precio
+    // Q5: la carta devuelta con la proyección ProductoCartaVista, paginada y ordenada por precio
     @Test
     void cartaConProyeccion() {
         Page<ProductoCartaVista> carta = productoRepositorio.findBy(
@@ -141,14 +137,14 @@ class CafeteriaApplicationTest {
         assertThat(producto.get().getAlergenos()).isEmpty();
     }
 
-    // Q1 · RN-01: solo se encuentra el producto si está activo (el té rojo está dado de baja en el script)
+    // Q1: RN-01: solo se encuentra el producto si está activo (el té rojo está dado de baja en el script)
     @Test
     void obtenerProductoActivo() {
         assertThat(productoRepositorio.findByIdProductoAndActivaTrue(PRODUCTO_ESPRESSO)).isPresent();
         assertThat(productoRepositorio.findByIdProductoAndActivaTrue(PRODUCTO_TE_ROJO)).isEmpty();
     }
 
-    // Q4 · PATCH /api/v1/categorias/{id}/disponibilidad: agota toda la categoría de una vez
+    // Q4: PATCH /api/v1/categorias/{id}/disponibilidad: agota toda la categoría de una vez
     @Test
     void agotarCategoria() {
         int modificados = productoRepositorio.cambiarDisponibilidadCategoria(CAT_BOLLERIA, false);
@@ -158,7 +154,7 @@ class CafeteriaApplicationTest {
                 .isZero();
     }
 
-    // Q3 · GET /api/v1/informes/productos-top: consulta nativa con DATE_TRUNC y LIMIT, solo pedidos ENTREGADO
+    // Q3: GET /api/v1/informes/productos-top: consulta nativa con DATE_TRUNC y LIMIT, solo pedidos ENTREGADO
     @Test
     void productosTop() {
         List<ProducotsMasVendidos> top = productoRepositorio.obtenerProductosTop(FECHA_4, FECHA_4, 5);
@@ -173,7 +169,7 @@ class CafeteriaApplicationTest {
 
     // PEDIDOS
 
-    // Q8 · GET /api/v1/pedidos/{id}: pedido con sus líneas y productos
+    // Q8: GET /api/v1/pedidos/{id}: pedido con sus líneas y productos
     @Test
     void obtenerPedido() {
         Optional<Pedido> pedido = pedidoRepositorio.findById(PEDIDO_1);
@@ -186,7 +182,7 @@ class CafeteriaApplicationTest {
                 .allSatisfy(l -> assertThat(l.getProducto().getNombre()).isNotBlank());
     }
 
-    // Q6 · GET /api/v1/pedidos?desde=&hasta=&estado=
+    // Q6: GET /api/v1/pedidos?desde=&hasta=&estado=
     @Test
     void listarPedidos() {
         Page<Pedido> todos = pedidoRepositorio.buscarPedidos(
@@ -220,7 +216,7 @@ class CafeteriaApplicationTest {
         assertThat(desdeDia4 - desdeDia5).isEqualTo(10);
     }
 
-    // Q3 · RN-10 · GET /api/v1/informes/ventas-dia: nativa con DATE_TRUNC y COALESCE, solo los ENTREGADO del día
+    // Q3, RN-10: GET /api/v1/informes/ventas-dia: nativa con DATE_TRUNC y COALESCE, solo los ENTREGADO del día
     @Test
     void ventasDia() {
         VentasPorDiaDto ventas = pedidoRepositorio.obtenerVentasDia(FECHA_4);

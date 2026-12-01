@@ -8,11 +8,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * Anotación propia: el campo debe ser un DNI español válido (8 números y la letra que les corresponde).
- * La comprobación la hace DniValidator. Un valor null o vacío se da por válido: si el campo es
- * obligatorio, se añade además @NotBlank.
- */
+/** DNI español válido; null o vacío se da por bueno (para obligarlo, añadir @NotBlank) */
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = DniValidator.class)

@@ -42,8 +42,7 @@ public class PedidoService {
     public PedidoResponseDto crear(PedidoRequestDto dto, Usuario usuario) {
         Cliente cliente = clienteDelPedido(dto.clienteId(), usuario);
 
-        // RN-04: cada línea recibida debe tener entre 1 y 20 unidades antes de agrupar,
-        // para que una cantidad negativa o 0 no se "compense" con otra línea del mismo producto
+        // RN-04: se comprueba antes de agrupar para que un 0 o un negativo no se compense con otra línea
         for (int i = 0; i < dto.lineas().size(); i++) {
             int cantidad = dto.lineas().get(i).cantidad();
             if (cantidad < 1 || cantidad > 20) {
@@ -52,7 +51,7 @@ public class PedidoService {
             }
         }
 
-        // RN-04: agrupar líneas del mismo producto y comprobar límites
+        // RN-04: agrupar líneas del mismo producto
         Map<UUID, Integer> cantidades = new LinkedHashMap<>();
         dto.lineas().forEach(l -> cantidades.merge(l.productoId(), l.cantidad(), Integer::sum));
         if (cantidades.isEmpty() || cantidades.size() > 15) {
@@ -62,14 +61,14 @@ public class PedidoService {
 
         Pedido pedido = new Pedido();
         pedido.setCliente(cliente);
-        pedido.setFecha(LocalDateTime.now());   // el estado se crea como PENDIENTE
+        pedido.setFecha(LocalDateTime.now());
 
         BigDecimal subtotal = BigDecimal.ZERO;
         for (Map.Entry<UUID, Integer> entrada : cantidades.entrySet()) {
             int cantidad = entrada.getValue();
             Producto producto = productoRepositorio.findById(entrada.getKey())
                     .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto con id " + entrada.getKey()));
-            if (cantidad > 20) {   // cada línea ya tiene al menos 1: aquí solo puede pasarse de 20 al sumar
+            if (cantidad > 20) {   // al sumar líneas repetidas
                 throw new ReglaNegocioException("La línea del producto '" + producto.getNombre() + "' tiene " + cantidad
                         + " unidades y debe tener entre 1 y 20 (si el producto se repite, se suman sus cantidades) (RN-04)");
             }
@@ -87,7 +86,6 @@ public class PedidoService {
         BigDecimal descuento = BigDecimal.ZERO;
         Cupon cupon = null;
         if (dto.codigoCupon() != null && !dto.codigoCupon().isBlank()) {
-            // sin cliente no hay email: un cupón personal no será válido
             cupon = cuponService.buscarValido(dto.codigoCupon(), subtotal, cliente == null ? null : cliente.getMail());
             descuento = cuponService.calcularDescuento(cupon, subtotal);
         }
@@ -117,7 +115,7 @@ public class PedidoService {
         return mapper.toDto(pedidoRepositorio.save(pedido));
     }
 
-    /** Un CLIENTE solo puede ver sus propios pedidos: si no es suyo → 403 */
+    /** Un CLIENTE solo puede ver sus propios pedidos */
     @Transactional(readOnly = true)
     public PedidoResponseDto obtener(UUID id, Usuario usuario) {
         Pedido pedido = buscar(id);
@@ -128,11 +126,10 @@ public class PedidoService {
         return mapper.toDto(pedido);
     }
 
-    /** Un CLIENTE solo ve sus pedidos: el filtro de cliente se fuerza al suyo */
     @Transactional(readOnly = true)
     public Page<PedidoResponseDto> listar(UUID clienteId, EstadoPedido estado, LocalDateTime desde,
                                           LocalDateTime hasta, Pageable pageable, Usuario usuario) {
-        // hasta llega ya como el inicio del día siguiente, así que hasta <= desde equivale a hasta < desde en fechas
+        // hasta ya llega como el inicio del día siguiente
         if (desde != null && hasta != null && !hasta.isAfter(desde)) {
             throw new IllegalArgumentException("La fecha 'hasta' no puede ser anterior a la fecha 'desde'");
         }
@@ -143,7 +140,6 @@ public class PedidoService {
             }
             clienteId = propio;
         }
-        // sin filtro = todos los estados y un rango de fechas amplio
         List<EstadoPedido> estados = estado == null ? List.of(EstadoPedido.values()) : List.of(estado);
         LocalDateTime inicio = desde == null ? LocalDateTime.of(2000, 1, 1, 0, 0) : desde;
         LocalDateTime fin = hasta == null ? LocalDateTime.of(3000, 1, 1, 0, 0) : hasta;
@@ -161,14 +157,11 @@ public class PedidoService {
             throw new ReglaNegocioException("El pedido " + id + " no puede pasar de " + pedido.getEstado() + " a " + nuevo
                     + ". Transiciones válidas: PENDIENTE → EN_PREPARACION → LISTO → ENTREGADO y PENDIENTE → CANCELADO (RN-08)");
         }
-        pedido.setEstado(nuevo); // al cancelar, el uso del cupón se libera: solo cuentan pedidos no cancelados
+        pedido.setEstado(nuevo);
         return mapper.toDto(pedido);
     }
 
-    /**
-     * Cliente al que se asigna el pedido (opcional, 5.5):
-     * un CLIENTE siempre pide para su propia ficha; el personal puede indicar un cliente o ninguno (pedido de barra).
-     */
+    /** Un CLIENTE pide para sí mismo; el personal puede indicar un cliente o ninguno (pedido de barra) */
     private Cliente clienteDelPedido(UUID clienteId, Usuario usuario) {
         UUID propio = clientePropio(usuario);
         if (propio != null && clienteId != null && !clienteId.equals(propio)) {
@@ -182,10 +175,7 @@ public class PedidoService {
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún cliente con id " + id));
     }
 
-    /**
-     * Id de la ficha de cliente (se crea al registrarse) si el usuario con sesión es CLIENTE;
-     * null si es personal (ADMIN o BARISTA), que puede ver y crear pedidos de cualquiera.
-     */
+    /** Id de la ficha de cliente si el usuario es CLIENTE; null si es ADMIN o BARISTA */
     private UUID clientePropio(Usuario usuario) {
         if (usuario.getRol() != RolUsuario.CLIENTE) {
             return null;

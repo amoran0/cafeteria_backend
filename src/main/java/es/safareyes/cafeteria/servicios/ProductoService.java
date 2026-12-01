@@ -48,12 +48,11 @@ public class ProductoService {
         return mapper.toDto(productoRepositorio.save(producto));
     }
 
-    /** Un producto dado de baja no forma parte de la carta, así que tampoco tiene detalle (RN-01) */
     public ProductoResponseDto obtenerProducto(UUID id) {
         return mapper.toDto(buscarActivo(id));
     }
 
-    /** Solo cambia los campos que llegan. Usa buscar() para que el ADMIN pueda reactivar un producto con "activa": true */
+    /** Solo cambia los campos que llegan; usa buscar() para poder reactivar un producto */
     public ProductoResponseDto modificarProducto(UUID id, ProductoActualizacionDto dto) {
         Producto producto = buscar(id);
         if (dto.categoriaId() != null) {
@@ -83,11 +82,7 @@ public class ProductoService {
         productoRepositorio.save(producto);
     }
 
-    /**
-     * RF-02: carta con filtros combinables (Specification, Q7), paginada y ordenada en la BD,
-     * devuelta con la proyección ProductoCartaView (Q5).
-     * El orden por defecto (nombre) lo pone @PageableDefault en el controlador.
-     */
+    /** RF-02: carta con Specification (Q7) y proyección (Q5) */
     @Transactional(readOnly = true)
     public Page<ProductoCartaVista> listarCarta(UUID categoriaId, String nombre, BigDecimal precioMaximo,
                                                 Boolean disponible, UUID sinAlergenoId, Pageable pageable) {
@@ -101,7 +96,7 @@ public class ProductoService {
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto con id " + id));
     }
 
-    /** RN-01: un producto dado de baja no existe para la carta, el detalle, la disponibilidad ni el borrado */
+    /** RN-01: un producto dado de baja no existe */
     private Producto buscarActivo(UUID id) {
         return productoRepositorio.findByIdProductoAndActivaTrue(id)
                 .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto activo con id " + id + " (RN-01)"));
@@ -114,7 +109,7 @@ public class ProductoService {
 
     private List<Alergeno> buscarAlergenos(List<UUID> ids) {
         List<Alergeno> alergenos = alergenoRepositorio.findAllById(ids);
-        if (alergenos.size() != new HashSet<>(ids).size()) {   // HashSet: un id repetido cuenta una sola vez
+        if (alergenos.size() != new HashSet<>(ids).size()) {   // un id repetido cuenta una vez
             throw new ElementoNoEncontrado("Uno o varios alérgenos indicados no existen");
         }
         return alergenos;

@@ -29,9 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-
- //Todas las respuestas de error salen como ProblemDetail y sin detalles internos
-
+// Todas las respuestas de error salen como ProblemDetail y sin detalles internos
 @RestControllerAdvice
 @Slf4j
 public class ErrorGlobalController {
@@ -57,16 +55,12 @@ public class ErrorGlobalController {
         return construir(HttpStatus.UNAUTHORIZED, "Regla de negocio no cumplida", e.getMessage());
     }
 
-    /**
-     * 403 lanzado por los servicios: recurso ajeno (un cliente pide un pedido que no es suyo).
-     * Los 403 por rol (reglas por ruta) los responde SecurityConfig.
-     */
+    /** Un cliente pide un pedido que no es suyo. Los 403 por rol los responde SecurityConfig */
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail accesoDenegado(AccessDeniedException e) {
         return construir(HttpStatus.FORBIDDEN, "Acceso denegado", e.getMessage());
     }
 
-    /** Lo lanzan los servicios con mensajes propios (p. ej. límites de los informes) */
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail parametroIncorrecto(IllegalArgumentException e) {
         return construir(HttpStatus.BAD_REQUEST, "Parámetro no válido", e.getMessage());
@@ -114,10 +108,7 @@ public class ErrorGlobalController {
         return construir(HttpStatus.BAD_REQUEST, "Cuerpo de la petición no válido", detalle);
     }
 
-    /**
-     * Ordenación (?sort=) por un campo que no existe. Con consultas JPQL llega envuelta en
-     * InvalidDataAccessApiUsageException; con Specification (carta) llega como PropertyReferenceException.
-     */
+    /** ?sort= con un campo que no existe (JPQL o Specification) */
     @ExceptionHandler({InvalidDataAccessApiUsageException.class, PropertyReferenceException.class})
     public ProblemDetail ordenacionIncorrecta(RuntimeException e) {
         return construir(HttpStatus.BAD_REQUEST, "Parámetro no válido",
@@ -143,14 +134,13 @@ public class ErrorGlobalController {
                 "No existe la ruta /" + e.getResourcePath());
     }
 
-    /** Cualquier otro error: se registra en el log y al cliente no se le muestran detalles internos */
     @ExceptionHandler(Exception.class)
     public ProblemDetail errorInterno(Exception e) {
         log.error("Error no controlado", e);
         return construir(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno",
                 "Se ha producido un error inesperado en el servidor");
     }
-    //Control del mensaje de error, lanza un ProblemDetail con el mensaje de error personalizado.
+
     private static String campo(JacksonException e) {
         return e.getPath().stream()
                 .map(ref -> ref.getPropertyName() != null ? ref.getPropertyName() : "[" + ref.getIndex() + "]")

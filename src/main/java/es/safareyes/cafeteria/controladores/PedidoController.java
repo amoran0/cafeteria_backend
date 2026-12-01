@@ -25,7 +25,6 @@ import java.util.UUID;
 public class PedidoController {
     private PedidoService pedidoService;
 
-    /** @AuthenticationPrincipal: el usuario del token, que deja el JWTFilter en el SecurityContext */
     @PostMapping
     public ResponseEntity<PedidoResponseDto> crear(@Valid @RequestBody PedidoRequestDto dto,
                                                    @AuthenticationPrincipal Usuario usuario) {

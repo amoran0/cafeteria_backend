@@ -3,10 +3,7 @@ package es.safareyes.cafeteria.validaciones;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-/**
- * Comprueba un DNI: 8 números y una letra. La letra se calcula con el resto de dividir
- * el número entre 23, que indica su posición en LETRAS.
- */
+/** 8 números y la letra en la posición (número % 23) de LETRAS */
 public class DniValidator implements ConstraintValidator<DniValido, String> {
 
     private static final String LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -14,7 +11,7 @@ public class DniValidator implements ConstraintValidator<DniValido, String> {
     @Override
     public boolean isValid(String dni, ConstraintValidatorContext context) {
         if (dni == null || dni.isBlank()) {
-            return true;   // campo opcional: la obligatoriedad la decide @NotBlank
+            return true;
         }
         String valor = dni.trim().toUpperCase();
         if (!valor.matches("\\d{8}[A-Z]")) {

@@ -27,7 +27,7 @@ public interface ProductoMapper {
     @Mapping(target = "alergenos", ignore = true)
     void actualizar(@MappingTarget Producto producto, ProductoRequestDto dto);
 
-    // PUT: solo copia los campos que llegan; los null se ignoran (nullValuePropertyMappingStrategy)
+    // PUT: los null se ignoran
     @Mapping(target = "idProducto", ignore = true)
     @Mapping(target = "categoria", ignore = true)
     @Mapping(target = "alergenos", ignore = true)

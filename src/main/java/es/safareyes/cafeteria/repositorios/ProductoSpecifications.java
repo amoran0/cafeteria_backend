@@ -7,10 +7,7 @@ import org.springframework.data.jpa.domain.Specification;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-/**
- * Carta con filtros combinables (RF-02, Q7). Cada filtro es una condición del WHERE;
- * si su parámetro llega a null devuelve null y Spring Data lo ignora.
- */
+/** RF-02 (Q7): un filtro a null no se aplica */
 public class ProductoSpecifications {
 
     public static Specification<Producto> carta(UUID categoriaId, String nombre, BigDecimal precioMaximo,

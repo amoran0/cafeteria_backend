@@ -45,7 +45,7 @@ public class UsuarioService implements UserDetailsService {
         if (!dto.password().equals(dto.confirmPassword()))
             throw new ReglaNegocioException("Las contraseñas no coinciden");
         if (repository.existsByMailIgnoreCase(dto.email()))
-            throw new ElementoDuplicado("Ya existe un usuario con ese email");   // duplicado → 409
+            throw new ElementoDuplicado("Ya existe un usuario con ese email");
 
         Usuario usuarioGuardar = mapper.toEntity(dto);
         usuarioGuardar.setFechaAlta(LocalDateTime.now());
@@ -55,13 +55,11 @@ public class UsuarioService implements UserDetailsService {
 
         repository.save(usuarioGuardar);
 
-        // al registrarse pasa a ser cliente de la cafetería (el DNI solo hace falta para FitZone)
         Cliente ficha = new Cliente();
         ficha.setUsuario(usuarioGuardar);
         ficha.setMail(usuarioGuardar.getMail());
         clienteRepositorio.save(ficha);
 
-        // devuelve el token para que quede logueado tras registrarse
         return new LoginResponse(jwtService.generar(usuarioGuardar));
     }
 

@@ -124,17 +124,17 @@ INSERT INTO usuario (id_usuario, rol, mail, contrasena) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 'CLIENTE', 'elena.p@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6');
 
 -- 2. Clientes
-INSERT INTO cliente (id_cliente, id_usuario, nombre, mail, dni) VALUES
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'Carlos Gómez', 'carlos.gomez@gmail.com', '12345678A'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a02', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'María López', 'maria.lopez@yahoo.com', '87654321B'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a03', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'Juan Pérez', 'juan.perez@hotmail.com', '11223344C'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'Ana Martínez', 'ana.martinez@gmail.com', '44332211D'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a05', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'Luis Fernández', 'luis.fernandez@outlook.com', '55667788E'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a06', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'Laura Sánchez', 'laura.sanchez@gmail.com', '99887766F'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'Diego Ramírez', 'diego.ramirez@yahoo.com', '22334455G'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a08', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'Marta Ruiz (Paso)', 'marta.ruiz@gmail.com', '33445566H'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a09', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'Pedro Alarcón (Paso)', 'pedro.a@gmail.com', '77889900I'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 'Elena Prieto (Paso)', 'elena.p@gmail.com', '55443322J');
+INSERT INTO cliente (id_cliente, id_usuario, mail, dni) VALUES
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'carlos.gomez@gmail.com', '12345678A'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a02', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'maria.lopez@yahoo.com', '87654321B'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a03', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'juan.perez@hotmail.com', '11223344C'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'ana.martinez@gmail.com', '44332211D'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a05', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'luis.fernandez@outlook.com', '55667788E'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a06', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'laura.sanchez@gmail.com', '99887766F'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'diego.ramirez@yahoo.com', '22334455G'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a08', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'marta.ruiz@gmail.com', '33445566H'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a09', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'pedro.a@gmail.com', '77889900I'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 'elena.p@gmail.com', '55443322J');
 
 -- 3. Cupones
 INSERT INTO cupon (id_cupon, codigo, tipo, valor, importe_min, max_usos, fecha_inicio, fecha_fin, activo, email) VALUES
@@ -291,11 +291,11 @@ INSERT INTO usuario (id_usuario, rol, mail, contrasena) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'CLIENTE', 'irene.castro@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6');
 
 -- 10.5 Clientes de esos usuarios (4)
-INSERT INTO cliente (id_cliente, id_usuario, nombre, mail, dni) VALUES
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'Javier Molina', 'javier.molina@gmail.com', '48291037F'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 'Carmen Ortiz', 'carmen.ortiz@hotmail.com', '50716284L'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'Raúl Navarro', 'raul.navarro@outlook.com', '29384756W'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'Irene Castro', 'irene.castro@gmail.com', '71625038W');
+INSERT INTO cliente (id_cliente, id_usuario, mail, dni) VALUES
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'javier.molina@gmail.com', '48291037F'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 'carmen.ortiz@hotmail.com', '50716284L'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'raul.navarro@outlook.com', '29384756W'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'irene.castro@gmail.com', '71625038W');
 
 -- 10.6 Cupones de temporada (2): OTONO10 vigente, NAVIDAD2 aún no ha empezado (RN-06)
 INSERT INTO cupon (id_cupon, codigo, tipo, valor, importe_min, max_usos, fecha_inicio, fecha_fin, activo, email) VALUES
@@ -412,3 +412,174 @@ INSERT INTO producto_alergeno (id_producto, id_alergeno) VALUES
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a51', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a51', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a03'),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a51', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04');
+
+
+-- 12. Más datos de ejemplo
+--     Los pedidos nuevos son del 20, 25 y 30/11: el 04/10 sigue con sus 10 pedidos (Postman).
+--     Los 14 alérgenos obligatorios ya estaban, así que aquí se reparten los que no usaba ningún producto
+--     (sulfitos, mostaza, cacahuetes, altramuces, crustáceos y moluscos).
+
+-- 12.1 Categorías (3)
+INSERT INTO categoria (id_categoria, nombre, disponible) VALUES
+('e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Bocadillos y Sándwiches', TRUE),
+('e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Sin Gluten', TRUE),
+('e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Chocolates y Cacao', TRUE);
+
+-- 12.2 Productos (18)
+INSERT INTO producto (id_producto, id_categoria, nombre, descripcion, precio_base, precio_venta, disponible, activa, iva) VALUES
+-- Bocadillos y Sándwiches
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a53', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Bocadillo de Tortilla Española', 'Barra rústica con tortilla de patata y cebolla', 1.40, 4.50, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a54', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Bocadillo de Atún con Pimientos', 'Barra rústica con atún en aceite y pimientos asados', 1.60, 4.80, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Sándwich Vegetal', 'Pan de molde con lechuga, tomate, huevo cocido y salsa de mostaza', 1.20, 3.90, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a56', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Mini Wrap de Pollo', 'Tortilla de trigo con pollo, queso y salsa de mostaza y miel', 1.00, 3.20, TRUE, TRUE, 10),
+-- Sin Gluten
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a57', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Tostada sin Gluten con Tomate', 'Pan sin gluten tostado con tomate natural y AOVE', 0.80, 2.60, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a58', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Bizcocho de Limón sin Gluten', 'Bizcocho casero de harina de arroz y limón', 1.00, 3.40, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a59', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Galletas de Avena y Nueces', 'Galletas de avena certificada sin gluten con nueces', 0.70, 2.50, TRUE, TRUE, 10),
+-- Chocolates y Cacao
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a60', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Chocolate a la Taza', 'Chocolate espeso hecho con leche entera', 0.90, 2.90, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a61', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Chocolate Blanco con Avellanas', 'Chocolate blanco caliente con avellana tostada', 1.10, 3.60, TRUE, TRUE, 10),
+-- otras categorías
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07', 'Bowl de Açaí con Granola', 'Açaí, plátano, granola y crema de cacahuete', 1.70, 5.20, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a63', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a03', 'Té Moruno con Hierbabuena', 'Té verde gunpowder con hierbabuena fresca', 0.35, 1.80, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a64', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Cacao Puro con Bebida de Soja', 'Cacao sin azúcar con bebida de soja caliente', 0.60, 2.00, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a65', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'Tosta de Gambas al Ajillo', 'Pan de masa madre con gambas salteadas con ajo y guindilla', 1.90, 5.80, TRUE, TRUE, 10),
+-- agotado hoy (RN-02)
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'Tosta de Mejillones en Escabeche', 'Pan tostado con mejillones en escabeche de vino blanco', 1.50, 4.60, FALSE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a67', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'Hummus de Altramuces con Picos', 'Crema de altramuces con tahini y picos de pan', 1.10, 3.90, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a68', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07', 'Mosto Tinto', 'Zumo de uva tinta sin alcohol (200 ml)', 0.60, 2.20, TRUE, TRUE, 10),
+-- descatalogado: baja lógica (RN-01), no debe salir en la carta
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a69', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Brownie sin Gluten', 'Brownie de chocolate con harina de almendra', 1.10, 3.50, TRUE, FALSE, 10),
+-- Especiales de Temporada: categoría agotada, producto agotado (RN-02)
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a70', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'Turrón Latte', 'Espresso con leche y crema de turrón de Jijona', 1.20, 4.00, FALSE, TRUE, 10);
+
+-- 12.3 Alérgenos de esos productos
+-- 01 Gluten · 02 Lácteos · 03 Huevos · 04 Frutos de cáscara · 05 Soja · 06 Sésamo · 07 Sulfito
+-- 08 Mostaza · 09 Cacahuetes · 10 Altramuces · 11 Pescado · 12 Crustáceos · 13 Moluscos
+INSERT INTO producto_alergeno (id_producto, id_alergeno) VALUES
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a53', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a53', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a03'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a54', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a54', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a03'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a08'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a56', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a56', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a56', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a08'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a58', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a58', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a03'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a59', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a60', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a61', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a61', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a09'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a64', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a05'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a65', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a65', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a12'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a07'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a13'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a67', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a01'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a67', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a06'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a67', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a10'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a68', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a07'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a69', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a03'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a69', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a70', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a02'),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a70', 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a04');
+
+-- 12.4 Usuarios: una barista más, seis clientes y una cuenta desactivada (8)
+INSERT INTO usuario (id_usuario, rol, mail, contrasena, activo) VALUES
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a29', 'BARISTA', 'lucia.barista@cafeteria.com', '{bcrypt}$2a$10$//qzk8FDIULPkf0vcn77OeD9HrnLKClcOImNRqdmD8SxHqDiIfyLC', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a30', 'CLIENTE', 'sergio.vidal@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a31', 'CLIENTE', 'nuria.herrera@hotmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a32', 'CLIENTE', 'alberto.gil@outlook.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33', 'CLIENTE', 'patricia.romero@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a34', 'CLIENTE', 'oscar.delgado@yahoo.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a35', 'CLIENTE', 'beatriz.moreno@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', TRUE),
+-- desactivado: no puede iniciar sesión
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a36', 'CLIENTE', 'cuenta.baja@gmail.com', '{bcrypt}$2a$10$iXAQ8mkg7bN.fKPmD/3mF.27tlIHSfKqm8zdGeZVIWvqMAyTvcKI6', FALSE);
+
+-- 12.5 Clientes de esos usuarios (7). DNIs con letra válida; el nombre de usuario es el email
+INSERT INTO cliente (id_cliente, id_usuario, mail, dni) VALUES
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a30', 'sergio.vidal@gmail.com', '36518204T'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a31', 'nuria.herrera@hotmail.com', '60284917P'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a32', 'alberto.gil@outlook.com', '15937462A'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33', 'patricia.romero@gmail.com', '83021645V'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a34', 'oscar.delgado@yahoo.com', '47109358E'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a35', 'beatriz.moreno@gmail.com', '92736410L'),
+-- registro solo con email y contraseña: sin DNI
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a36', 'cuenta.baja@gmail.com', NULL);
+
+-- 12.6 Cupones (4): uno vigente, uno caducado, uno personal y uno desactivado (RN-06)
+INSERT INTO cupon (id_cupon, codigo, tipo, valor, importe_min, max_usos, fecha_inicio, fecha_fin, activo, email) VALUES
+('d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'FINDE150', 'FIJO', 1.50, 5.00, 80, '2026-11-01', '2027-02-28', TRUE, NULL),
+('d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'VERANO2025', 'PORCENTAJE', 15, 5.00, 100, '2025-06-01', '2025-09-30', TRUE, NULL),
+-- personal de Patricia Romero, ya usado en el pedido 21 (max_usos 1)
+('d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'SOLOPATRICIA', 'PORCENTAJE', 20, 0.00, 1, '2026-11-01', '2026-12-31', TRUE, 'patricia.romero@gmail.com'),
+('d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'DESACTIVADO5', 'FIJO', 5, 15.00, 20, '2026-01-01', '2026-12-31', FALSE, NULL);
+
+-- 12.7 Pedidos (14). Turno por día (RN-09) e importes según RN-05
+INSERT INTO pedido (id_pedido, id_cliente, id_cupon, estado, fecha, numero_turno, subtotal, descuento, total, base_imponible, cuota_iva) VALUES
+-- 20/11: cortado 1.60 + ensaimada 2.20 = 3.80
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', NULL,                                   'ENTREGADO',      '2026-11-20 08:05:00', 1,  3.80, 0.00,  3.80,  3.45, 0.35),
+-- 2 desayunos saludables = 15.80; OTONO10 -10 % = 1.58
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'ENTREGADO',      '2026-11-20 09:20:00', 2, 15.80, 1.58, 14.22, 12.93, 1.29),
+-- pedido de barra sin cliente: 2 americanos 3.40 + tostada de jamón 4.20 = 7.60
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', NULL,                                   NULL,                                   'ENTREGADO',      '2026-11-20 10:45:00', 3,  7.60, 0.00,  7.60,  6.91, 0.69),
+-- bocadillo de tortilla 4.50 + batido de plátano 3.60 = 8.10; socio FitZone -10 % = 0.81
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', NULL,                                   'ENTREGADO',      '2026-11-20 17:30:00', 4,  8.10, 0.81,  7.29,  6.63, 0.66),
+-- flat white 3.00 + tarta de chocolate 4.20 = 7.20; TAKEAWAY10 -10 % = 0.72, cancelado
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a05', 'CANCELADO',      '2026-11-20 18:10:00', 5,  7.20, 0.72,  6.48,  5.89, 0.59),
+-- 25/11: 2 cafés con leche 3.60 + 2 tostadas con tomate 5.00 = 8.60
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', NULL,                                   'ENTREGADO',      '2026-11-25 08:40:00', 1,  8.60, 0.00,  8.60,  7.82, 0.78),
+-- bowl de açaí 5.20 + limonada 2.50 = 7.70; SOLOPATRICIA -20 % = 1.54
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ENTREGADO',      '2026-11-25 11:00:00', 2,  7.70, 1.54,  6.16,  5.60, 0.56),
+-- 2 combos merienda 11.00 + té moruno 1.80 = 12.80; MERIENDAVIP -3.00
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a02', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a06', 'ENTREGADO',      '2026-11-25 16:15:00', 3, 12.80, 3.00,  9.80,  8.91, 0.89),
+-- pedido de barra sin cliente: cold brew 3.20 + palmera 2.30 = 5.50
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', NULL,                                   NULL,                                   'ENTREGADO',      '2026-11-25 19:05:00', 4,  5.50, 0.00,  5.50,  5.00, 0.50),
+-- 30/11: bocadillo de atún 4.80 + tostada sin gluten 2.60 = 7.40; FINDE150 -1.50
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a24', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'ENTREGADO',      '2026-11-30 09:00:00', 1,  7.40, 1.50,  5.90,  5.36, 0.54),
+-- bizcocho de limón 3.40 + galletas 2.50 + shot de espresso 0.60 = 6.50
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', NULL,                                   'ENTREGADO',      '2026-11-30 10:30:00', 2,  6.50, 0.00,  6.50,  5.91, 0.59),
+-- chocolate blanco 3.60 + mini wrap 3.20 = 6.80; CAFEMATIN -1.00
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01', 'LISTO',          '2026-11-30 12:20:00', 3,  6.80, 1.00,  5.80,  5.27, 0.53),
+-- 2 chocolates a la taza 5.80 + cacao con soja 2.00 = 7.80
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', NULL,                                   'EN_PREPARACION', '2026-11-30 17:45:00', 4,  7.80, 0.00,  7.80,  7.09, 0.71),
+-- pedido de barra sin cliente: mocha blanco 3.50 + muffin 2.40 = 5.90
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', NULL,                                   NULL,                                   'PENDIENTE',      '2026-11-30 18:30:00', 5,  5.90, 0.00,  5.90,  5.36, 0.54);
+
+-- 12.8 Líneas de esos pedidos (28)
+INSERT INTO pedido_producto (id_pedido, id_producto, cantidad, precio_unitario) VALUES
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 1, 1.60),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a35', 1, 2.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44', 2, 7.90),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a24', 2, 1.70),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a32', 1, 4.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a53', 1, 4.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a42', 1, 3.60),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 1, 3.00),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a39', 1, 4.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a02', 2, 1.80),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a20', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a05', 2, 2.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 1, 5.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a21', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a43', 1, 2.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a45', 2, 5.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a63', 1, 1.80),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 1, 3.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a23', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a36', 1, 2.30),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a24', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a54', 1, 4.80),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a24', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a57', 1, 2.60),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a58', 1, 3.40),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a59', 1, 2.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a25', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a48', 1, 0.60),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a61', 1, 3.60),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a26', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a56', 1, 3.20),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a60', 2, 2.90),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a64', 1, 2.00),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 1, 3.50),
+('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 1, 2.40);

@@ -15,10 +15,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-/**
- * Usuario que inicia sesión en la API. Implementa UserDetails para que Spring Security
- * sepa leer su nombre de usuario (el mail), su contraseña cifrada y su rol.
- */
 @Entity
 @Table(name = "usuario")
 @Getter
@@ -40,7 +36,6 @@ public class Usuario implements UserDetails {
     @Column(name = "mail", nullable = false, unique = true)
     private String mail;
 
-    /** Siempre cifrada con BCrypt ("{bcrypt}$2a$..."), nunca en claro */
     @Column(name = "contrasena", nullable = false)
     private String contrasena;
 
@@ -56,7 +51,6 @@ public class Usuario implements UserDetails {
         return List.of(new SimpleGrantedAuthority("ROLE_" + rol.name()));
     }
 
-    /** Se inicia sesión con el mail */
     @Override
     public String getUsername() {
         return mail;

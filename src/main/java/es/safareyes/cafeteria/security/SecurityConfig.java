@@ -10,6 +10,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.json.ProblemDetailJacksonMixin;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -18,21 +19,25 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity     // permite usar @PreAuthorize("hasRole('ADMIN')") en los métodos
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() {
-        return PasswordEncoderFactories.createDelegatingPasswordEncoder();   // BCrypt
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     @Bean
@@ -43,13 +48,15 @@ public class SecurityConfig {
                                   // , @Value("${integracion.api-key}") String apiKey
                                   ) throws Exception {
         return http
+                // usa el bean corsConfigurationSource; va antes de la autorización para que el OPTIONS sin token no dé 401
+                .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // sin esto, un 403 se reenvía a /error como anónimo y acaba saliendo como 401
                         .requestMatchers("/error").permitAll()
 
-                        //PÚBLICAS (sin token)
+                        // PÚBLICAS
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/registro", "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*").permitAll()
@@ -57,12 +64,12 @@ public class SecurityConfig {
                         // TODO integración: sin JWT; la cabecera X-API-KEY la comprueba ApiKeyFilter
                         // .requestMatchers("/api/v1/integracion/**").permitAll()
 
-                        // ADMIN o BARISTA: agotar/reponer y hacer avanzar los pedidos
+                        // ADMIN o BARISTA
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/categorias/*/disponibilidad").hasAnyRole("ADMIN", "BARISTA")
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/productos/*/disponibilidad").hasAnyRole("ADMIN", "BARISTA")
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/pedidos/*/estado").hasAnyRole("ADMIN", "BARISTA")
 
-                        //SOLO ADMIN
+                        // SOLO ADMIN
                         .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/productos/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/*").hasRole("ADMIN")
@@ -70,15 +77,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/ventas-dia").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/productos-top").hasRole("ADMIN")
 
-                        //BARISTA o CLIENTE: crear pedidos (en barra o desde la app)
+                        // BARISTA o CLIENTE
                         .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasAnyRole("BARISTA", "CLIENTE")
 
-                        //CUALQUIER USUARIO LOGUEADO
+                        // CUALQUIER USUARIO LOGUEADO
                         .requestMatchers(HttpMethod.POST, "/api/v1/cupones/validar").authenticated()
                         // un cliente solo ve sus pedidos: lo controla PedidoService
                         .requestMatchers(HttpMethod.GET, "/api/v1/pedidos", "/api/v1/pedidos/*").authenticated()
 
-                        // rutas que no existen: con token llegan al controlador de errores (404)
                         .anyRequest().authenticated())
                 // 401 sin token o con token no válido, 403 sin el rol necesario; ambos con formato ProblemDetail
                 .exceptionHandling(e -> e
@@ -96,12 +102,24 @@ public class SecurityConfig {
                 .build();
     }
 
-    /**
-     * Los errores de seguridad se producen en los filtros, antes de llegar a los controladores, así que no pasan por
-     * ErrorGlobalController: se escribe aquí el mismo formato ProblemDetail (type, title, status, detail, instance, timestamp).
-     * Lo usan este fichero y ApiKeyFilter (por eso no es private).
-     * El mixin hace que "timestamp" salga al mismo nivel que title o status, igual que en ErrorGlobalController.
-     */
+    // CORS: el navegador solo deja llamar a la API desde los orígenes de app.cors.origenes
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.origenes}") List<String> origenes) {
+
+        CorsConfiguration configuracion = new CorsConfiguration();
+        configuracion.setAllowedOrigins(origenes);
+        configuracion.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        configuracion.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuracion.setExposedHeaders(List.of("Location"));
+        configuracion.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();
+        fuente.registerCorsConfiguration("/api/**", configuracion);
+        return fuente;
+    }
+
+    // Los errores de los filtros no pasan por ErrorGlobalController: mismo formato ProblemDetail escrito a mano
     private static final JsonMapper MAPPER = JsonMapper.builder()
             .addMixIn(ProblemDetail.class, ProblemDetailJacksonMixin.class).build();
 

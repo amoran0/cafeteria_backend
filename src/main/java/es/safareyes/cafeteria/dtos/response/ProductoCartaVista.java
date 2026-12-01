@@ -3,11 +3,7 @@ package es.safareyes.cafeteria.dtos.response;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-/**
- * Q5 · Proyección por interfaz para la carta (endpoint 1).
- * Spring Data solo lee de la BD los campos que tienen getter aquí; los nombres de los getters
- * deben coincidir con los atributos de la entidad Producto.
- */
+/** Q5: proyección por interfaz de la carta */
 public interface ProductoCartaVista {
 
     UUID getIdProducto();
@@ -22,7 +18,6 @@ public interface ProductoCartaVista {
 
     CategoriaView getCategoria();
 
-    /** Proyección anidada: de la categoría solo se devuelven su id y su nombre */
     interface CategoriaView {
         UUID getIdCategoria();
 

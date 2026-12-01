@@ -26,11 +26,7 @@ public interface IProductoRepositorio extends JpaRepository<Producto, UUID>, Jpa
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
     List<Producto> findAll();
 
-    /**
-     * Carta (RF-02, Q7): filtros combinables con ProductoSpecifications, paginada y ordenada.
-     * Solo se trae la categoría con JOIN: hacer fetch de la colección de alérgenos junto con la
-     * paginación obligaría a Hibernate a paginar en memoria.
-     */
+    // Carta (Q7): sin alérgenos, porque con paginación Hibernate paginaría en memoria
     @Override
     @EntityGraph(attributePaths = {"categoria"})
     Page<Producto> findAll(Specification<Producto> spec, Pageable pageable);
@@ -39,26 +35,17 @@ public interface IProductoRepositorio extends JpaRepository<Producto, UUID>, Jpa
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
     Optional<Producto> findById(UUID id);
 
-    /** RN-01: un producto dado de baja no tiene detalle ni se puede modificar su disponibilidad o borrar */
+    // RN-01: solo productos activos
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
     Optional<Producto> findByIdProductoAndActivaTrue(UUID idProducto);
 
-    /**
-     * RF-03 (Q4): agota o repone de golpe todos los productos de una categoría.
-     * flushAutomatically guarda antes los cambios pendientes; clearAutomatically vacía el contexto
-     * para que no queden entidades Producto en memoria con el valor antiguo.
-     */
+    // RF-03 (Q4): agota o repone todos los productos de una categoría
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE Producto p SET p.disponible = :disponible WHERE p.categoria.idCategoria = :categoriaId")
     int cambiarDisponibilidadCategoria(@Param("categoriaId") UUID categoriaId,
                                        @Param("disponible") Boolean disponible);
 
-    /**
-     * RF-07 / RN-10 (Q3): ranking de productos más vendidos con SQL nativo y LIMIT.
-     * Solo cuentan los pedidos ENTREGADO. DATE_TRUNC('day', fecha) quita la hora, así que BETWEEN
-     * incluye completos el día "desde" y el día "hasta". Los alias van entre comillas para que
-     * PostgreSQL respete las mayúsculas.
-     */
+    // RN-10 (Q3): productos más vendidos; alias entre comillas para respetar mayúsculas
     @Query(value = """
         SELECT pr.id_producto                       AS "productoId",
                pr.nombre                            AS "nombre",

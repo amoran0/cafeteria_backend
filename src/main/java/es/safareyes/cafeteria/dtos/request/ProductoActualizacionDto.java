@@ -10,11 +10,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Modificación de un producto (PUT /api/v1/productos/{id}). Todos los campos son opcionales:
- * los que llegan a null no se cambian (NullValuePropertyMappingStrategy.IGNORE en ProductoMapper).
- * Si llega alergenosIds, sustituye la lista completa de alérgenos.
- */
+/** PUT de producto: todo opcional, los null no se cambian */
 public record ProductoActualizacionDto(
         UUID categoriaId,
         @Pattern(regexp = ".*\\S.*", message = "El nombre no puede estar en blanco")

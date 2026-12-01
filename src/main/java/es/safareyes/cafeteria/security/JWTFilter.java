@@ -19,11 +19,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-/**
- * Se ejecuta una vez por petición. Si llega "Authorization: Bearer <token>" y el token es válido,
- * mete al usuario en el SecurityContext. No rechaza nada: quien decide si se puede pasar es SecurityConfig.
- * No lleva @Component para que Spring no lo registre también como filtro normal (se ejecutaría dos veces).
- */
+// Sin @Component: si no, Spring lo registraría dos veces
 @RequiredArgsConstructor
 public class JWTFilter extends OncePerRequestFilter {
 
@@ -36,7 +32,7 @@ public class JWTFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
         String cabecera = peticion.getHeader(HttpHeaders.AUTHORIZATION);
         if (cabecera == null || !cabecera.startsWith(PREFIJO)) {
-            filterChain.doFilter(peticion, respuesta);   // sin token: sigue como anónimo
+            filterChain.doFilter(peticion, respuesta);
             return;
         }
         try {
