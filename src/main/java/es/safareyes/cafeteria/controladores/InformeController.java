@@ -1,6 +1,6 @@
 package es.safareyes.cafeteria.controladores;
 
-import es.safareyes.cafeteria.dtos.response.ProducotsMasVendidos;
+import es.safareyes.cafeteria.dtos.response.ProductosMasVendidos;
 import es.safareyes.cafeteria.dtos.response.VentasPorDiaDto;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +21,7 @@ public class InformeController {
     }
 
     @GetMapping("/productos-top")
-    public List<ProducotsMasVendidos> productosTop(@RequestParam LocalDate desde,
+    public List<ProductosMasVendidos> productosTop(@RequestParam LocalDate desde,
                                                    @RequestParam LocalDate hasta,
                                                    @RequestParam(defaultValue = "10") int limite) {
         return informeService.productosTop(desde, hasta, limite);

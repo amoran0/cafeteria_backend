@@ -1,6 +1,6 @@
 package es.safareyes.cafeteria.servicios;
 
-import es.safareyes.cafeteria.dtos.response.ProducotsMasVendidos;
+import es.safareyes.cafeteria.dtos.response.ProductosMasVendidos;
 import es.safareyes.cafeteria.dtos.response.VentasPorDiaDto;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ public class InformeService {
         return pedidoRepositorio.obtenerVentasDia(fecha);
     }
 
-    public List<ProducotsMasVendidos> productosTop(LocalDate desde, LocalDate hasta, int limite) {
+    public List<ProductosMasVendidos> productosTop(LocalDate desde, LocalDate hasta, int limite) {
         if (limite < 1 || limite > 100) {
             throw new IllegalArgumentException("El parámetro 'limite' debe estar entre 1 y 100");
         }

@@ -49,10 +49,12 @@ public class ErrorGlobalController {
         return construir(HttpStatus.CONFLICT, "Regla de negocio no cumplida", e.getMessage());
     }
 
-    /** Login fallido */
     @ExceptionHandler(CredencialesIncorrectas.class)
     public ProblemDetail credencialesIncorrectas(CredencialesIncorrectas e) {
-        return construir(HttpStatus.UNAUTHORIZED, "Regla de negocio no cumplida", e.getMessage());
+        ProblemDetail problema = construir(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas", e.getMessage());
+        if (e.getCampo() != null)
+            problema.setProperty("errores", Map.of(e.getCampo(), e.getMessage()));
+        return problema;
     }
 
     /** Un cliente pide un pedido que no es suyo. Los 403 por rol los responde SecurityConfig */

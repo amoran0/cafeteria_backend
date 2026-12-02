@@ -5,9 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import es.safareyes.cafeteria.dtos.response.ProducotsMasVendidos;
-import org.springframework.data.domain.Page;
-import org.springframework.data.jpa.domain.Specification;
+import es.safareyes.cafeteria.dtos.response.ProductosMasVendidos;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -17,19 +15,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import es.safareyes.cafeteria.modelos.Producto;
-import org.springframework.data.domain.Pageable;
 
 @Repository
 public interface IProductoRepositorio extends JpaRepository<Producto, UUID>, JpaSpecificationExecutor<Producto> {
-
-    @Override
-    @EntityGraph(attributePaths = {"categoria", "alergenos"})
-    List<Producto> findAll();
-
-    // Carta (Q7): sin alérgenos, porque con paginación Hibernate paginaría en memoria
-    @Override
-    @EntityGraph(attributePaths = {"categoria"})
-    Page<Producto> findAll(Specification<Producto> spec, Pageable pageable);
 
     @Override
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
@@ -60,7 +48,7 @@ public interface IProductoRepositorio extends JpaRepository<Producto, UUID>, Jpa
         ORDER BY SUM(l.cantidad) DESC, pr.nombre
         LIMIT :limite
     """, nativeQuery = true)
-    List<ProducotsMasVendidos> obtenerProductosTop(@Param("desde") LocalDate desde,
+    List<ProductosMasVendidos> obtenerProductosTop(@Param("desde") LocalDate desde,
                                                    @Param("hasta") LocalDate hasta,
                                                    @Param("limite") int limite);
 }

@@ -33,7 +33,7 @@ public class ProductoController {
             @RequestParam(required = false) BigDecimal precioMaximo,
             @RequestParam(required = false) Boolean disponible,
             @RequestParam(required = false) UUID sinAlergenoId,
-            @PageableDefault(size = 20, sort = "nombre") Pageable pageable) {   // sin ?sort= se ordena por nombre
+            @PageableDefault(size = 20, sort = "nombre") Pageable pageable) {
         return productoService.listarCarta(categoriaId, nombre, precioMaximo, disponible, sinAlergenoId, pageable);
     }
 

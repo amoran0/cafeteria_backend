@@ -366,7 +366,7 @@ INSERT INTO producto (id_producto, id_categoria, nombre, descripcion, precio_bas
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a49', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a09', 'Suplemento Nata Montada', 'Nata montada por encima', 0.15, 0.50, TRUE, TRUE, 10),
 -- Especiales de Temporada: la categoría está agotada, así que sus productos también (RN-02)
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a50', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'Chocolate con Churros', 'Chocolate a la taza con ración de churros', 1.40, 4.50, FALSE, TRUE, 10),
-('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a51', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'Porción de Roscón de Reyes', 'Roscón relleno de nata con fruta escarchada', 1.10, 3.50, FALSE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a51', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a06', 'Porción de Roscón de Reyes', 'Roscón relleno de nata con fruta escarchada', 1.10, 3.50, FALSE, TRUE, 10),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a52', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10', 'Horchata Valenciana', 'Horchata de chufa artesana bien fría', 0.80, 2.80, FALSE, TRUE, 10);
 
 -- 01 Gluten · 02 Lácteos · 03 Huevos · 04 Frutos de cáscara · 06 Sésamo · 11 Pescado · 14 Apio
@@ -441,7 +441,7 @@ INSERT INTO producto (id_producto, id_categoria, nombre, descripcion, precio_bas
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a60', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Chocolate a la Taza', 'Chocolate espeso hecho con leche entera', 0.90, 2.90, TRUE, TRUE, 10),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a61', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Chocolate Blanco con Avellanas', 'Chocolate blanco caliente con avellana tostada', 1.10, 3.60, TRUE, TRUE, 10),
 -- otras categorías
-('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07', 'Bowl de Açaí con Granola', 'Açaí, plátano, granola y crema de cacahuete', 1.70, 5.20, TRUE, TRUE, 10),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a62', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a08', 'Bowl de Açaí con Granola', 'Açaí, plátano, granola y crema de cacahuete', 1.70, 5.20, TRUE, TRUE, 10),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a63', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a03', 'Té Moruno con Hierbabuena', 'Té verde gunpowder con hierbabuena fresca', 0.35, 1.80, TRUE, TRUE, 10),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a64', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Cacao Puro con Bebida de Soja', 'Cacao sin azúcar con bebida de soja caliente', 0.60, 2.00, TRUE, TRUE, 10),
 ('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a65', 'e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04', 'Tosta de Gambas al Ajillo', 'Pan de masa madre con gambas salteadas con ajo y guindilla', 1.90, 5.80, TRUE, TRUE, 10),

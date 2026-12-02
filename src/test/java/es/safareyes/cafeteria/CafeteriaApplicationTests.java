@@ -1,7 +1,7 @@
 package es.safareyes.cafeteria;
 
 import es.safareyes.cafeteria.dtos.response.CategoriasActivos;
-import es.safareyes.cafeteria.dtos.response.ProducotsMasVendidos;
+import es.safareyes.cafeteria.dtos.response.ProductosMasVendidos;
 import es.safareyes.cafeteria.dtos.response.ProductoCartaVista;
 import es.safareyes.cafeteria.dtos.response.VentasPorDiaDto;
 import es.safareyes.cafeteria.modelos.Cupon;
@@ -157,13 +157,13 @@ class CafeteriaApplicationTest {
     // Q3: GET /api/v1/informes/productos-top: consulta nativa con DATE_TRUNC y LIMIT, solo pedidos ENTREGADO
     @Test
     void productosTop() {
-        List<ProducotsMasVendidos> top = productoRepositorio.obtenerProductosTop(FECHA_4, FECHA_4, 5);
+        List<ProductosMasVendidos> top = productoRepositorio.obtenerProductosTop(FECHA_4, FECHA_4, 5);
 
         assertThat(top).hasSize(5);
         assertThat(top.getFirst().getNombre()).isEqualTo("Tostada de Aguacate y Huevo");
         assertThat(top.getFirst().getUnidadesVendidas()).isEqualTo(3L);
         assertThat(top.getFirst().getTotalVendido()).isEqualByComparingTo("14.70");
-        assertThat(top).extracting(ProducotsMasVendidos::getUnidadesVendidas).isSortedAccordingTo((a, b) -> b.compareTo(a));
+        assertThat(top).extracting(ProductosMasVendidos::getUnidadesVendidas).isSortedAccordingTo((a, b) -> b.compareTo(a));
         assertThat(productoRepositorio.obtenerProductosTop(FECHA_4, FECHA_4, 2)).hasSize(2);
     }
 

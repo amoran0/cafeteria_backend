@@ -64,12 +64,11 @@ public class UsuarioService implements UserDetailsService {
     }
 
     public LoginResponse login(LoginDto dto) {
-        // el mismo mensaje en los dos casos para no revelar qué emails existen
         Usuario usuario = repository.findByMailIgnoreCase(dto.email())
-                .orElseThrow(() -> new CredencialesIncorrectas("Credenciales incorrectas"));
+                .orElseThrow(() -> new CredencialesIncorrectas("No existe ninguna cuenta con ese email", "email"));
 
         if (!passwordEncoder.matches(dto.password(), usuario.getContrasena()))
-            throw new CredencialesIncorrectas("Credenciales incorrectas");
+            throw new CredencialesIncorrectas("La contraseña no es correcta", "password");
 
         if (!usuario.isEnabled())
             throw new CredencialesIncorrectas("Usuario desactivado");
