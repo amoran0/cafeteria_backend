@@ -189,7 +189,7 @@ public class PedidoService {
     private void comprobarSePuedePedir(Producto producto) {
         String nombre = "El producto '" + producto.getNombre() + "' (id " + producto.getIdProducto() + ")";
         if (!Boolean.TRUE.equals(producto.getActiva())) {
-            throw new ReglaNegocioException(nombre + " está dado de baja y no se puede pedir (RN-02)");
+            throw new ReglaNegocioException(nombre + " está dado de baja y no se puede pedir (RN-01)");
         }
         if (!Boolean.TRUE.equals(producto.getCategoria().getDisponible())) {
             throw new ReglaNegocioException(nombre + " está agotado porque su categoría '"

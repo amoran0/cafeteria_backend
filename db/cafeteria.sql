@@ -584,3 +584,54 @@ INSERT INTO pedido_producto (id_pedido, id_producto, cantidad, precio_unitario) 
 ('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a64', 1, 2.00),
 ('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a27', 1, 3.50),
 ('b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a28', 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 1, 2.40);
+
+-- 13. Imágenes de los productos, alojadas en Cloudinary (cuenta trf5yom8)
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/espresso.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cafe-con-leche.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a02';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/iced-caramel-macchiato.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a03';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cappuccino.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a04';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tostada-tomate.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a05';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tostada-aguacate-huevo.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a06';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/croissant.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a07';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/carrot-cake.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a08';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/zumo-naranja.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a09';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/smoothie-antiox.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/te-matcha.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/rooibos-canela.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/chai-latte.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/napolitana-chocolate.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/muffin-arandanos.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/desayuno-completo.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/combo-dulce.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/suplemento-soja.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a21';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/pumpkin-spice-latte.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cafe-cortado.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a23';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cafe-americano.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a24';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cafe-bombon.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a25';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/flat-white.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a26';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/mocha-blanco.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a27';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cold-brew.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a28';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/te-earl-grey.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a29';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/poleo-menta.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a30';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/cheesecake-frutos-rojos.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/brownie-chocolate-nueces.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/suplemento-avena.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a20';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tostada-jamon-iberico.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a32';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/sandwich-mixto.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/bagel-salmon.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a34';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/ensaimada.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a35';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/palmera-chocolate.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a36';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/croissant-integral-mermelada.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a37';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tarta-santiago.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a38';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tarta-chocolate.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a39';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/tarta-manzana.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a40';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/zumo-verde-detox.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a41';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/batido-platano-avena.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a42';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/limonada-casera.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a43';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/desayuno-saludable.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/combo-merienda.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a45';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/combo-salado.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a46';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/suplemento-almendra.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a47';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/suplemento-shot-espresso.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a48';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/suplemento-nata-montada.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a49';
+UPDATE producto SET imagen_url = 'https://res.cloudinary.com/trf5yom8/image/upload/chocolate-churros.jpg' WHERE id_producto = 'f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a50';

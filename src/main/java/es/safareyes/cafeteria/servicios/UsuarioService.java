@@ -63,12 +63,13 @@ public class UsuarioService implements UserDetailsService {
         return new LoginResponse(jwtService.generar(usuarioGuardar));
     }
 
+    // El mismo mensaje para email y contraseña: así no se puede averiguar qué emails están registrados
     public LoginResponse login(LoginDto dto) {
         Usuario usuario = repository.findByMailIgnoreCase(dto.email())
-                .orElseThrow(() -> new CredencialesIncorrectas("No existe ninguna cuenta con ese email", "email"));
+                .orElseThrow(() -> new CredencialesIncorrectas("Email o contraseña incorrectos"));
 
         if (!passwordEncoder.matches(dto.password(), usuario.getContrasena()))
-            throw new CredencialesIncorrectas("La contraseña no es correcta", "password");
+            throw new CredencialesIncorrectas("Email o contraseña incorrectos");
 
         if (!usuario.isEnabled())
             throw new CredencialesIncorrectas("Usuario desactivado");

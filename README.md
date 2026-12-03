@@ -97,6 +97,17 @@ El `token` de la respuesta se envía en la cabecera `Authorization: Bearer <toke
 | 15 | GET | `/informes/ventas-dia?fecha=` | Ventas del día | ADMIN |
 | 16 | GET | `/informes/productos-top?desde=&hasta=&limite=` | Más vendidos | ADMIN |
 
+Además de los 16, el front usa estos:
+
+| Método | Ruta | Descripción | Roles |
+|---|---|---|---|
+| GET | `/productos/retirados` | Productos dados de baja, para reactivarlos | ADMIN |
+| POST · PUT | `/categorias` · `/categorias/{id}` | Crear y renombrar categorías | ADMIN |
+| GET | `/alergenos` | Lista para el filtro de la carta | Público |
+| POST · PUT | `/alergenos` · `/alergenos/{id}` | Crear y renombrar alérgenos | ADMIN |
+| GET | `/cupones` | Todos los cupones con sus usos | ADMIN |
+| GET | `/cupones/mios` | Cupones personales del cliente y los públicos que ha usado | CLIENTE |
+
 Todas las rutas van precedidas de `/api/v1`. Los listados paginados admiten `page`, `size` y `sort` (p. ej. `?page=0&size=10&sort=precioVenta,asc`).
 
 Los errores se devuelven como `ProblemDetail`:
@@ -104,7 +115,7 @@ Los errores se devuelven como `ProblemDetail`:
 | Código | Cuándo |
 |---|---|
 | 400 | Datos o parámetros no válidos |
-| 401 | Falta el token o no es válido |
+| 401 | Falta el token o no es válido, o el email o la contraseña del login no son correctos |
 | 403 | El rol no tiene permiso |
 | 404 | El recurso no existe |
 | 409 | Duplicado |

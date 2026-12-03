@@ -46,15 +46,12 @@ public class ErrorGlobalController {
 
     @ExceptionHandler(ElementoDuplicado.class)
     public ProblemDetail elementoDuplicado(ElementoDuplicado e) {
-        return construir(HttpStatus.CONFLICT, "Regla de negocio no cumplida", e.getMessage());
+        return construir(HttpStatus.CONFLICT, "Elemento duplicado", e.getMessage());
     }
 
     @ExceptionHandler(CredencialesIncorrectas.class)
     public ProblemDetail credencialesIncorrectas(CredencialesIncorrectas e) {
-        ProblemDetail problema = construir(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas", e.getMessage());
-        if (e.getCampo() != null)
-            problema.setProperty("errores", Map.of(e.getCampo(), e.getMessage()));
-        return problema;
+        return construir(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas", e.getMessage());
     }
 
     /** Un cliente pide un pedido que no es suyo. Los 403 por rol los responde SecurityConfig */
