@@ -1,5 +1,6 @@
 package es.safareyes.cafeteria.repositorios;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
 
@@ -13,4 +14,6 @@ public interface ICuponRepositorio extends JpaRepository<Cupon, UUID> {
     Optional<Cupon> findByCodigoIgnoreCase(String codigo);
 
     boolean existsByCodigoIgnoreCase(String codigo);
+
+    List<Cupon> findByEmailIgnoreCase(String email);
 }

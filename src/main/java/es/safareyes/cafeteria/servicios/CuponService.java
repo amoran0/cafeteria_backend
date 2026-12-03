@@ -50,6 +50,13 @@ public class CuponService {
                 .toList();
     }
 
+    /** Cupones personales del cliente (los que tienen su email), vigentes y caducados */
+    public List<CuponResponseDto> listarMios(String email) {
+        return cuponRepositorio.findByEmailIgnoreCase(email).stream()
+                .map(cupon -> mapper.toDto(cupon, usos(cupon)))
+                .toList();
+    }
+
     public CuponValidacionResponseDto validar(String codigo, BigDecimal subtotal, String emailCliente) {
         Cupon cupon = buscarValido(codigo, subtotal, emailCliente);
         BigDecimal descuento = calcularDescuento(cupon, subtotal);

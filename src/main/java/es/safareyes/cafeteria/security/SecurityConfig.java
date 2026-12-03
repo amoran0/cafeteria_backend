@@ -86,6 +86,9 @@ public class SecurityConfig {
                         // BARISTA o CLIENTE
                         .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasAnyRole("BARISTA", "CLIENTE")
 
+                        // SOLO CLIENTE
+                        .requestMatchers(HttpMethod.GET, "/api/v1/cupones/mios").hasRole("CLIENTE")
+
                         // CUALQUIER USUARIO LOGUEADO
                         .requestMatchers(HttpMethod.POST, "/api/v1/cupones/validar").authenticated()
                         // un cliente solo ve sus pedidos: lo controla PedidoService
