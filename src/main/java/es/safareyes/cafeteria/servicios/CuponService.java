@@ -50,9 +50,9 @@ public class CuponService {
                 .toList();
     }
 
-    /** Cupones personales del cliente (los que tienen su email), vigentes y caducados */
+    /** Cupones del cliente, vigentes y caducados: los personales y los que ha usado aunque sean públicos */
     public List<CuponResponseDto> listarMios(String email) {
-        return cuponRepositorio.findByEmailIgnoreCase(email).stream()
+        return cuponRepositorio.buscarCuponesCliente(email, EstadoPedido.CANCELADO).stream()
                 .map(cupon -> mapper.toDto(cupon, usos(cupon)))
                 .toList();
     }
