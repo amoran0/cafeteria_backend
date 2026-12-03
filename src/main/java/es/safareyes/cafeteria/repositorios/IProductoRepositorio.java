@@ -23,6 +23,10 @@ public interface IProductoRepositorio extends JpaRepository<Producto, UUID>, Jpa
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
     Optional<Producto> findById(UUID id);
 
+    // Productos dados de baja, para que el admin pueda reactivarlos
+    @EntityGraph(attributePaths = {"categoria", "alergenos"})
+    List<Producto> findByActivaFalseOrderByNombre();
+
     // RN-01: solo productos activos
     @EntityGraph(attributePaths = {"categoria", "alergenos"})
     Optional<Producto> findByIdProductoAndActivaTrue(UUID idProducto);

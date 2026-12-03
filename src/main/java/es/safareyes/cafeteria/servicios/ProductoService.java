@@ -52,6 +52,12 @@ public class ProductoService {
         return mapper.toDto(buscarActivo(id));
     }
 
+    /** Productos dados de baja (RN-01): solo los ve el admin, para poder reactivarlos con el PUT */
+    @Transactional(readOnly = true)
+    public List<ProductoResponseDto> listarRetirados() {
+        return productoRepositorio.findByActivaFalseOrderByNombre().stream().map(mapper::toDto).toList();
+    }
+
     /** Solo cambia los campos que llegan; usa buscar() para poder reactivar un producto */
     public ProductoResponseDto modificarProducto(UUID id, ProductoActualizacionDto dto) {
         Producto producto = buscar(id);
@@ -84,7 +90,7 @@ public class ProductoService {
 
     /** RF-02: carta con Specification (Q7) y proyección (Q5) */
     @Transactional(readOnly = true)
-    public Page<ProductoCartaVista> listarCarta(UUID categoriaId, String nombre, BigDecimal precioMaximo,
+    public Page<ProductoCartaVista> listarCarta(List<UUID> categoriaId, String nombre, BigDecimal precioMaximo,
                                                 Boolean disponible, UUID sinAlergenoId, Pageable pageable) {
         return productoRepositorio.findBy(
                 ProductoSpecifications.carta(categoriaId, nombre, precioMaximo, disponible, sinAlergenoId),

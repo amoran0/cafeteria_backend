@@ -98,7 +98,7 @@ class CafeteriaApplicationTest {
     // Q7: filtros combinables: categoría, texto, precio máximo y excluir un alérgeno
     @Test
     void cartaConFiltros() {
-        assertThat(productoRepositorio.count(ProductoSpecifications.carta(CAT_BOLLERIA, null, null, null, null)))
+        assertThat(productoRepositorio.count(ProductoSpecifications.carta(List.of(CAT_BOLLERIA), null, null, null, null)))
                 .isEqualTo(6);
         assertThat(productoRepositorio.count(ProductoSpecifications.carta(null, "CAFÉ", null, null, null)))
                 .isEqualTo(6);
@@ -114,7 +114,7 @@ class CafeteriaApplicationTest {
     @Test
     void cartaConProyeccion() {
         Page<ProductoCartaVista> carta = productoRepositorio.findBy(
-                ProductoSpecifications.carta(CAT_BOLLERIA, null, null, null, null),
+                ProductoSpecifications.carta(List.of(CAT_BOLLERIA), null, null, null, null),
                 q -> q.as(ProductoCartaVista.class).page(PageRequest.of(0, 4, Sort.by("precioVenta"))));
 
         assertThat(carta.getTotalElements()).isEqualTo(6);
@@ -150,7 +150,7 @@ class CafeteriaApplicationTest {
         int modificados = productoRepositorio.cambiarDisponibilidadCategoria(CAT_BOLLERIA, false);
 
         assertThat(modificados).isEqualTo(6);
-        assertThat(productoRepositorio.count(ProductoSpecifications.carta(CAT_BOLLERIA, null, null, true, null)))
+        assertThat(productoRepositorio.count(ProductoSpecifications.carta(List.of(CAT_BOLLERIA), null, null, true, null)))
                 .isZero();
     }
 

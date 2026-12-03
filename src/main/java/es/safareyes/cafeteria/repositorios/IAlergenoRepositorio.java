@@ -9,4 +9,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface IAlergenoRepositorio extends JpaRepository<Alergeno, UUID> {
+
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    boolean existsByNombreIgnoreCaseAndIdAlergenoNot(String nombre, UUID idAlergeno);
 }

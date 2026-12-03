@@ -11,6 +11,7 @@ import es.safareyes.cafeteria.conversores.CuponMapper;
 import es.safareyes.cafeteria.modelos.Cupon;
 import es.safareyes.cafeteria.modelos.EstadoPedido;
 import es.safareyes.cafeteria.modelos.TipoCupon;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import es.safareyes.cafeteria.repositorios.ICuponRepositorio;
 import es.safareyes.cafeteria.repositorios.IPedidoRepositorio;
@@ -18,6 +19,7 @@ import es.safareyes.cafeteria.repositorios.IPedidoRepositorio;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -39,7 +41,13 @@ public class CuponService {
         }
         Cupon cupon = mapper.toEntity(dto);
         cupon.setCodigo(codigo);
-        return mapper.toDto(cuponRepositorio.save(cupon));
+        return mapper.toDto(cuponRepositorio.save(cupon), 0L);
+    }
+
+    public List<CuponResponseDto> listar() {
+        return cuponRepositorio.findAll(Sort.by(Sort.Direction.DESC, "fechaInicio")).stream()
+                .map(cupon -> mapper.toDto(cupon, usos(cupon)))
+                .toList();
     }
 
     public CuponValidacionResponseDto validar(String codigo, BigDecimal subtotal, String emailCliente) {

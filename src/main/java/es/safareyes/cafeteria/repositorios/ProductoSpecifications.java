@@ -5,12 +5,13 @@ import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 /** RF-02 (Q7): un filtro a null no se aplica */
 public class ProductoSpecifications {
 
-    public static Specification<Producto> carta(UUID categoriaId, String nombre, BigDecimal precioMaximo,
+    public static Specification<Producto> carta(List<UUID> categoriaId, String nombre, BigDecimal precioMaximo,
                                                 Boolean disponible, UUID sinAlergenoId) {
         return activa()
                 .and(deCategoria(categoriaId))
@@ -25,9 +26,10 @@ public class ProductoSpecifications {
         return (root, query, cb) -> cb.isTrue(root.get("activa"));
     }
 
-    private static Specification<Producto> deCategoria(UUID categoriaId) {
-        return (root, query, cb) -> categoriaId == null ? null
-                : cb.equal(root.get("categoria").get("idCategoria"), categoriaId);
+    /** Una o varias categorías (IN) */
+    private static Specification<Producto> deCategoria(List<UUID> categoriaIds) {
+        return (root, query, cb) -> categoriaIds == null || categoriaIds.isEmpty() ? null
+                : root.get("categoria").get("idCategoria").in(categoriaIds);
     }
 
     private static Specification<Producto> nombreContiene(String nombre) {

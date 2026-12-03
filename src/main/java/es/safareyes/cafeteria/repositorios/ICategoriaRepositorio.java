@@ -13,6 +13,10 @@ import es.safareyes.cafeteria.modelos.Categoria;
 @Repository
 public interface ICategoriaRepositorio extends JpaRepository<Categoria, UUID> {
 
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    boolean existsByNombreIgnoreCaseAndIdCategoriaNot(String nombre, UUID idCategoria);
+
     @Query("""
         SELECT new es.safareyes.cafeteria.dtos.response.CategoriasActivos(
             c.idCategoria,

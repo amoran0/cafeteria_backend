@@ -13,6 +13,7 @@ public interface CuponMapper {
     @Mapping(target = "activo", constant = "true")
     Cupon toEntity(CuponRequestDto dto);
 
-    @Mapping(source = "idCupon", target = "id")
-    CuponResponseDto toDto(Cupon cupon);
+    /** usos: pedidos no cancelados que lo han aplicado */
+    @Mapping(source = "cupon.idCupon", target = "id")
+    CuponResponseDto toDto(Cupon cupon, Long usos);
 }

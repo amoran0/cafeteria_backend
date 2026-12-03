@@ -16,6 +16,7 @@ public record CuponResponseDto(
         LocalDate fechaInicio,
         LocalDate fechaFin,
         Boolean activo,
-        String email
+        String email,
+        Long usos
 ) {
 }

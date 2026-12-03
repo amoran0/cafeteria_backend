@@ -56,9 +56,12 @@ public class SecurityConfig {
                         // sin esto, un 403 se reenvía a /error como anónimo y acaba saliendo como 401
                         .requestMatchers("/error").permitAll()
 
+                        // SOLO ADMIN (antes que la regla pública de /productos/*)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/productos/retirados").hasRole("ADMIN")
+
                         // PÚBLICAS
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/registro", "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/categorias", "/api/v1/alergenos").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*").permitAll()
 
                         // TODO integración: sin JWT; la cabecera X-API-KEY la comprueba ApiKeyFilter
@@ -73,6 +76,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/productos/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/categorias", "/api/v1/alergenos").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/categorias/*", "/api/v1/alergenos/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/cupones").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/v1/cupones").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/ventas-dia").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/productos-top").hasRole("ADMIN")

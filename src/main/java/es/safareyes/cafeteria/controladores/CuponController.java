@@ -12,6 +12,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.safareyes.cafeteria.servicios.CuponService;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -25,6 +26,11 @@ public class CuponController {
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(creado.id()).toUri();
         return ResponseEntity.created(location).body(creado);
+    }
+
+    @GetMapping
+    public List<CuponResponseDto> listar() {
+        return cuponService.listar();
     }
 
     @PostMapping("/validar")

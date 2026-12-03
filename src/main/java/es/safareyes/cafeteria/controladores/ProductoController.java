@@ -17,6 +17,7 @@ import es.safareyes.cafeteria.servicios.ProductoService;
 
 import java.math.BigDecimal;
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -28,13 +29,19 @@ public class ProductoController {
 
     @GetMapping
     public Page<ProductoCartaVista> carta(
-            @RequestParam(required = false) UUID categoriaId,
+            // se puede repetir (?categoriaId=a&categoriaId=b) para filtrar por un grupo de categorías
+            @RequestParam(required = false) List<UUID> categoriaId,
             @RequestParam(required = false) String nombre,
             @RequestParam(required = false) BigDecimal precioMaximo,
             @RequestParam(required = false) Boolean disponible,
             @RequestParam(required = false) UUID sinAlergenoId,
             @PageableDefault(size = 20, sort = "nombre") Pageable pageable) {
         return productoService.listarCarta(categoriaId, nombre, precioMaximo, disponible, sinAlergenoId, pageable);
+    }
+
+    @GetMapping("/retirados")
+    public List<ProductoResponseDto> retirados() {
+        return productoService.listarRetirados();
     }
 
     @GetMapping("/{id}")
