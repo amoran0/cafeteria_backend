@@ -34,7 +34,8 @@ public class ProductoController {
             @RequestParam(required = false) String nombre,
             @RequestParam(required = false) BigDecimal precioMaximo,
             @RequestParam(required = false) Boolean disponible,
-            @RequestParam(required = false) UUID sinAlergenoId,
+            // también se puede repetir: sin ninguno de esos alérgenos
+            @RequestParam(required = false) List<UUID> sinAlergenoId,
             @PageableDefault(size = 20, sort = "nombre") Pageable pageable) {
         return productoService.listarCarta(categoriaId, nombre, precioMaximo, disponible, sinAlergenoId, pageable);
     }

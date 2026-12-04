@@ -91,7 +91,7 @@ public class ProductoService {
     /** RF-02: carta con Specification (Q7) y proyección (Q5) */
     @Transactional(readOnly = true)
     public Page<ProductoCartaVista> listarCarta(List<UUID> categoriaId, String nombre, BigDecimal precioMaximo,
-                                                Boolean disponible, UUID sinAlergenoId, Pageable pageable) {
+                                                Boolean disponible, List<UUID> sinAlergenoId, Pageable pageable) {
         return productoRepositorio.findBy(
                 ProductoSpecifications.carta(categoriaId, nombre, precioMaximo, disponible, sinAlergenoId),
                 consulta -> consulta.as(ProductoCartaVista.class).page(pageable));

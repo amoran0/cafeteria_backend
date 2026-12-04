@@ -80,7 +80,7 @@ El `token` de la respuesta se envía en la cabecera `Authorization: Bearer <toke
 
 | # | Método | Ruta | Descripción | Roles |
 |---|---|---|---|---|
-| 1 | GET | `/productos` | Carta paginada con filtros (`categoriaId`, `nombre`, `precioMaximo`, `disponible`, `sinAlergenoId`) | Público |
+| 1 | GET | `/productos` | Carta paginada con filtros (`categoriaId`, `nombre`, `precioMaximo`, `disponible`, `sinAlergenoId`; `categoriaId` y `sinAlergenoId` se pueden repetir; `nombre` no distingue mayúsculas ni tildes) | Público |
 | 2 | GET | `/productos/{id}` | Detalle con alérgenos | Público |
 | 3 | POST | `/productos` | Crear producto | ADMIN |
 | 4 | PUT | `/productos/{id}` | Modificar (solo los campos enviados) | ADMIN |

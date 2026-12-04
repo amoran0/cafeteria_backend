@@ -102,7 +102,7 @@ class CafeteriaApplicationTest {
                 .isEqualTo(6);
         assertThat(productoRepositorio.count(ProductoSpecifications.carta(null, "CAFÉ", null, null, null)))
                 .isEqualTo(6);
-        assertThat(productoRepositorio.count(ProductoSpecifications.carta(null, null, null, null, ALERGENO_GLUTEN)))
+        assertThat(productoRepositorio.count(ProductoSpecifications.carta(null, null, null, null, List.of(ALERGENO_GLUTEN))))
                 .isEqualTo(30);
 
         BigDecimal maximo = new BigDecimal("2.00");

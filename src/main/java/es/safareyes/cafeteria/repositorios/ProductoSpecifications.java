@@ -5,6 +5,7 @@ import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
+import java.text.Normalizer;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,7 +13,7 @@ import java.util.UUID;
 public class ProductoSpecifications {
 
     public static Specification<Producto> carta(List<UUID> categoriaId, String nombre, BigDecimal precioMaximo,
-                                                Boolean disponible, UUID sinAlergenoId) {
+                                                Boolean disponible, List<UUID> sinAlergenoId) {
         return activa()
                 .and(deCategoria(categoriaId))
                 .and(nombreContiene(nombre))
@@ -32,9 +33,28 @@ public class ProductoSpecifications {
                 : root.get("categoria").get("idCategoria").in(categoriaIds);
     }
 
+    private static final String CON_TILDE = "áàäâéèëêíìïîóòöôúùüûñç";
+    private static final String SIN_TILDE = "aaaaeeeeiiiioooouuuunc";
+
+    /** Sin distinguir mayúsculas ni tildes: «cafe» encuentra «Café» y «CAFÉ» */
     private static Specification<Producto> nombreContiene(String nombre) {
-        return (root, query, cb) -> nombre == null || nombre.isBlank() ? null
-                : cb.like(cb.lower(root.get("nombre")), "%" + nombre.trim().toLowerCase() + "%");
+        return (root, query, cb) -> {
+            if (nombre == null || nombre.isBlank()) {
+                return null;
+            }
+            var nombreSinTildes = cb.function("translate", String.class,
+                    cb.lower(root.get("nombre")), cb.literal(CON_TILDE), cb.literal(SIN_TILDE));
+            return cb.like(nombreSinTildes, "%" + escaparLike(sinTildes(nombre)) + "%", '\\');
+        };
+    }
+
+    private static String sinTildes(String texto) {
+        return Normalizer.normalize(texto.trim().toLowerCase(), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+    }
+
+    /** Un % o un _ escrito por el cliente se busca tal cual, no como comodín */
+    private static String escaparLike(String texto) {
+        return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     private static Specification<Producto> precioHasta(BigDecimal precioMaximo) {
@@ -47,15 +67,15 @@ public class ProductoSpecifications {
                 : cb.equal(root.get("disponible"), disponible);
     }
 
-    /** NOT EXISTS (SELECT 1 FROM alérgenos de ESTE producto WHERE id = sinAlergenoId) */
-    private static Specification<Producto> sinAlergeno(UUID alergenoId) {
+    /** NOT EXISTS (SELECT 1 FROM alérgenos de ESTE producto WHERE id IN sinAlergenoId) */
+    private static Specification<Producto> sinAlergeno(List<UUID> alergenoIds) {
         return (root, query, cb) -> {
-            if (alergenoId == null) {
+            if (alergenoIds == null || alergenoIds.isEmpty()) {
                 return null;
             }
             Subquery<Integer> conAlergeno = query.subquery(Integer.class);
             var alergeno = conAlergeno.correlate(root).join("alergenos");
-            conAlergeno.select(cb.literal(1)).where(cb.equal(alergeno.get("idAlergeno"), alergenoId));
+            conAlergeno.select(cb.literal(1)).where(alergeno.get("idAlergeno").in(alergenoIds));
             return cb.not(cb.exists(conAlergeno));
         };
     }
