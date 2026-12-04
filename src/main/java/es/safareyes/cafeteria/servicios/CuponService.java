@@ -31,13 +31,13 @@ public class CuponService {
     public CuponResponseDto crear(CuponRequestDto dto) {
         String codigo = dto.codigo().trim().toUpperCase();
         if (cuponRepositorio.existsByCodigoIgnoreCase(codigo)) {
-            throw new ElementoDuplicado("Ya existe un cupón con el código '" + codigo + "'; los códigos no pueden repetirse");
+            throw new ElementoDuplicado("Ya existe un cupón con el código " + codigo);
         }
         if (dto.fechaInicio() != null && dto.fechaFin() != null && dto.fechaFin().isBefore(dto.fechaInicio())) {
-            throw new ReglaNegocioException("La fecha de fin (" + dto.fechaFin() + ") no puede ser anterior a la de inicio (" + dto.fechaInicio() + ")");
+            throw new ReglaNegocioException("La fecha de fin no puede ser anterior a la de inicio");
         }
         if (dto.tipo() == TipoCupon.PORCENTAJE && dto.valor().compareTo(BigDecimal.valueOf(100)) > 0) {
-            throw new ReglaNegocioException("Un cupón de tipo PORCENTAJE no puede superar el 100 % y se ha indicado " + dto.valor() + " %");
+            throw new ReglaNegocioException("Un descuento en porcentaje no puede superar el 100 %");
         }
         Cupon cupon = mapper.toEntity(dto);
         cupon.setCodigo(codigo);
@@ -67,27 +67,24 @@ public class CuponService {
     /** RN-06: existe, activo, en vigencia, con usos disponibles, subtotal mínimo y email si es personal */
     public Cupon buscarValido(String codigo, BigDecimal subtotal, String emailCliente) {
         Cupon cupon = cuponRepositorio.findByCodigoIgnoreCase(codigo.trim())
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún cupón con el código '" + codigo + "' (RN-06)"));
+                .orElseThrow(() -> new ElementoNoEncontrado("El cupón " + codigo.trim() + " no existe"));
         LocalDate hoy = LocalDate.now();
         if (!Boolean.TRUE.equals(cupon.getActivo())) {
-            throw new ReglaNegocioException("El cupón '" + cupon.getCodigo() + "' está desactivado (RN-06)");
+            throw new ReglaNegocioException("El cupón " + cupon.getCodigo() + " está desactivado");
         }
         if ((cupon.getFechaInicio() != null && hoy.isBefore(cupon.getFechaInicio()))
                 || (cupon.getFechaFin() != null && hoy.isAfter(cupon.getFechaFin()))) {
-            throw new ReglaNegocioException("El cupón '" + cupon.getCodigo() + "' solo es válido del " + cupon.getFechaInicio()
-                    + " al " + cupon.getFechaFin() + " y hoy es " + hoy + " (RN-06)");
+            throw new ReglaNegocioException("El cupón " + cupon.getCodigo() + " no está vigente");
         }
         if (cupon.getMaxUsos() != null && usos(cupon) >= cupon.getMaxUsos()) {
-            throw new ReglaNegocioException("El cupón '" + cupon.getCodigo() + "' ya ha alcanzado su máximo de " + cupon.getMaxUsos() + " usos (RN-06)");
+            throw new ReglaNegocioException("El cupón " + cupon.getCodigo() + " ya se ha usado el máximo de veces");
         }
         // RN-06: el subtotal debe SUPERAR el importe mínimo (si es igual, no vale)
         if (cupon.getImporteMin() != null && subtotal.compareTo(cupon.getImporteMin()) <= 0) {
-            throw new ReglaNegocioException("El cupón '" + cupon.getCodigo() + "' exige un subtotal superior a " + cupon.getImporteMin()
-                    + " € y el pedido suma " + subtotal + " € (RN-06)");
+            throw new ReglaNegocioException("El cupón " + cupon.getCodigo() + " exige un pedido de más de " + cupon.getImporteMin() + " €");
         }
         if (cupon.getEmail() != null && !cupon.getEmail().equalsIgnoreCase(emailCliente)) {
-            throw new ReglaNegocioException("El cupón '" + cupon.getCodigo() + "' es personal y no pertenece al email "
-                    + (emailCliente == null ? "(no indicado)" : emailCliente) + " (RN-06)");
+            throw new ReglaNegocioException("El cupón " + cupon.getCodigo() + " es personal y no es tuyo");
         }
         return cupon;
     }
@@ -96,7 +93,7 @@ public class CuponService {
         BigDecimal descuento = cupon.getTipo() == TipoCupon.PORCENTAJE
                 ? subtotal.multiply(cupon.getValor()).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP)
                 : cupon.getValor();
-        return descuento.min(subtotal).max(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP);
+        return descuento.min(subtotal).setScale(2, RoundingMode.HALF_UP);
     }
 
     /** Usos = pedidos no cancelados con el cupón (al cancelar se devuelve el uso, RN-08) */

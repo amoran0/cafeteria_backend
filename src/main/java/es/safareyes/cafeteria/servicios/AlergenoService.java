@@ -27,7 +27,7 @@ public class AlergenoService {
     public AlergenoResponseDto crear(String nombre) {
         String limpio = nombre.trim();
         if (alergenoRepositorio.existsByNombreIgnoreCase(limpio)) {
-            throw new ElementoDuplicado("Ya existe un alérgeno llamado '" + limpio + "'");
+            throw new ElementoDuplicado("Ya existe el alérgeno " + limpio);
         }
         Alergeno alergeno = new Alergeno();
         alergeno.setNombre(limpio);
@@ -37,9 +37,9 @@ public class AlergenoService {
     public AlergenoResponseDto renombrar(UUID id, String nombre) {
         String limpio = nombre.trim();
         Alergeno alergeno = alergenoRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún alérgeno con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("El alérgeno no existe"));
         if (alergenoRepositorio.existsByNombreIgnoreCaseAndIdAlergenoNot(limpio, id)) {
-            throw new ElementoDuplicado("Ya existe un alérgeno llamado '" + limpio + "'");
+            throw new ElementoDuplicado("Ya existe el alérgeno " + limpio);
         }
         alergeno.setNombre(limpio);
         return toDto(alergenoRepositorio.save(alergeno));

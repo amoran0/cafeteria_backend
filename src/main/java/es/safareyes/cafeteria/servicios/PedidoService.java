@@ -46,17 +46,15 @@ public class PedidoService {
         for (int i = 0; i < dto.lineas().size(); i++) {
             int cantidad = dto.lineas().get(i).cantidad();
             if (cantidad < 1 || cantidad > 20) {
-                throw new ReglaNegocioException("La línea " + (i + 1) + " tiene " + cantidad
-                        + " unidades y cada línea debe tener entre 1 y 20 (RN-04)");
+                throw new ReglaNegocioException("Cada producto admite entre 1 y 20 unidades");
             }
         }
 
         // RN-04: agrupar líneas del mismo producto
         Map<UUID, Integer> cantidades = new LinkedHashMap<>();
         dto.lineas().forEach(l -> cantidades.merge(l.productoId(), l.cantidad(), Integer::sum));
-        if (cantidades.isEmpty() || cantidades.size() > 15) {
-            throw new ReglaNegocioException("Un pedido debe tener entre 1 y 15 líneas (productos distintos) y se han recibido "
-                    + cantidades.size() + " (RN-04)");
+        if (cantidades.size() > 15) {
+            throw new ReglaNegocioException("Un pedido admite como máximo 15 productos distintos");
         }
 
         Pedido pedido = new Pedido();
@@ -67,10 +65,9 @@ public class PedidoService {
         for (Map.Entry<UUID, Integer> entrada : cantidades.entrySet()) {
             int cantidad = entrada.getValue();
             Producto producto = productoRepositorio.findById(entrada.getKey())
-                    .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto con id " + entrada.getKey()));
+                    .orElseThrow(() -> new ElementoNoEncontrado("Uno de los productos del pedido no existe"));
             if (cantidad > 20) {   // al sumar líneas repetidas
-                throw new ReglaNegocioException("La línea del producto '" + producto.getNombre() + "' tiene " + cantidad
-                        + " unidades y debe tener entre 1 y 20 (si el producto se repite, se suman sus cantidades) (RN-04)");
+                throw new ReglaNegocioException("No se pueden pedir más de 20 unidades de " + producto.getNombre());
             }
             comprobarSePuedePedir(producto);
             LineaPedido linea = new LineaPedido();
@@ -98,8 +95,8 @@ public class PedidoService {
         }
         pedido.setCupon(cupon);
 
-        // RN-05: el total nunca es negativo; base = total / 1,10; todo a 2 decimales
-        descuento = descuento.min(subtotal).setScale(2, RoundingMode.HALF_UP);
+        // RN-05: base = total / 1,10; todo a 2 decimales
+        descuento = descuento.setScale(2, RoundingMode.HALF_UP);
         BigDecimal total = subtotal.subtract(descuento).setScale(2, RoundingMode.HALF_UP);
         BigDecimal base = total.divide(DIVISOR_IVA, 2, RoundingMode.HALF_UP);
         pedido.setSubtotal(subtotal.setScale(2, RoundingMode.HALF_UP));
@@ -121,7 +118,7 @@ public class PedidoService {
         Pedido pedido = buscar(id);
         UUID propio = clientePropio(usuario);
         if (propio != null && (pedido.getCliente() == null || !propio.equals(pedido.getCliente().getIdCliente()))) {
-            throw new AccessDeniedException("El pedido " + id + " no es tuyo: un cliente solo puede consultar sus propios pedidos");
+            throw new AccessDeniedException("Este pedido no es tuyo");
         }
         return mapper.toDto(pedido);
     }
@@ -131,12 +128,12 @@ public class PedidoService {
                                           LocalDateTime hasta, Pageable pageable, Usuario usuario) {
         // hasta ya llega como el inicio del día siguiente
         if (desde != null && hasta != null && !hasta.isAfter(desde)) {
-            throw new IllegalArgumentException("La fecha 'hasta' no puede ser anterior a la fecha 'desde'");
+            throw new IllegalArgumentException("La fecha final no puede ser anterior a la inicial");
         }
         UUID propio = clientePropio(usuario);
         if (propio != null) {
             if (clienteId != null && !clienteId.equals(propio)) {
-                throw new AccessDeniedException("Un cliente solo puede consultar sus propios pedidos");
+                throw new AccessDeniedException("Solo puedes consultar tus propios pedidos");
             }
             clienteId = propio;
         }
@@ -154,8 +151,7 @@ public class PedidoService {
     public PedidoResponseDto cambiarEstado(UUID id, EstadoPedido nuevo) {
         Pedido pedido = buscar(id);
         if (!pedido.getEstado().puedeCambiarA(nuevo)) {
-            throw new ReglaNegocioException("El pedido " + id + " no puede pasar de " + pedido.getEstado() + " a " + nuevo
-                    + ". Transiciones válidas: PENDIENTE → EN_PREPARACION → LISTO → ENTREGADO y PENDIENTE → CANCELADO (RN-08)");
+            throw new ReglaNegocioException("Un pedido " + pedido.getEstado() + " no puede pasar a " + nuevo);
         }
         pedido.setEstado(nuevo);
         return mapper.toDto(pedido);
@@ -165,14 +161,14 @@ public class PedidoService {
     private Cliente clienteDelPedido(UUID clienteId, Usuario usuario) {
         UUID propio = clientePropio(usuario);
         if (propio != null && clienteId != null && !clienteId.equals(propio)) {
-            throw new AccessDeniedException("Un cliente solo puede crear pedidos para sí mismo");
+            throw new AccessDeniedException("Solo puedes hacer pedidos a tu nombre");
         }
         UUID id = propio != null ? propio : clienteId;
         if (id == null) {
             return null;   // pedido de barra sin cliente
         }
         return clienteRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún cliente con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("El cliente no existe"));
     }
 
     /** Id de la ficha de cliente si el usuario es CLIENTE; null si es ADMIN o BARISTA */
@@ -182,26 +178,21 @@ public class PedidoService {
         }
         return clienteRepositorio.findByUsuario_IdUsuario(usuario.getIdUsuario())
                 .map(Cliente::getIdCliente)
-                .orElseThrow(() -> new ReglaNegocioException("El usuario " + usuario.getMail() + " no tiene ficha de cliente"));
+                .orElseThrow(() -> new ReglaNegocioException("Tu cuenta no tiene ficha de cliente"));
     }
 
     /** RN-01 y RN-02: solo se pueden pedir productos activos, disponibles y de una categoría disponible */
     private void comprobarSePuedePedir(Producto producto) {
-        String nombre = "El producto '" + producto.getNombre() + "' (id " + producto.getIdProducto() + ")";
         if (!Boolean.TRUE.equals(producto.getActiva())) {
-            throw new ReglaNegocioException(nombre + " está dado de baja y no se puede pedir (RN-01)");
+            throw new ReglaNegocioException(producto.getNombre() + " ya no está en la carta");
         }
-        if (!Boolean.TRUE.equals(producto.getCategoria().getDisponible())) {
-            throw new ReglaNegocioException(nombre + " está agotado porque su categoría '"
-                    + producto.getCategoria().getNombre() + "' está agotada y no se puede pedir (RN-02)");
-        }
-        if (!Boolean.TRUE.equals(producto.getDisponible())) {
-            throw new ReglaNegocioException(nombre + " está agotado y no se puede pedir (RN-02)");
+        if (!Boolean.TRUE.equals(producto.getCategoria().getDisponible()) || !Boolean.TRUE.equals(producto.getDisponible())) {
+            throw new ReglaNegocioException(producto.getNombre() + " está agotado");
         }
     }
 
     private Pedido buscar(UUID id) {
         return pedidoRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún pedido con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("El pedido no existe"));
     }
 }

@@ -99,24 +99,24 @@ public class ProductoService {
 
     private Producto buscar(UUID id) {
         return productoRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("El producto no existe"));
     }
 
     /** RN-01: un producto dado de baja no existe */
     private Producto buscarActivo(UUID id) {
         return productoRepositorio.findByIdProductoAndActivaTrue(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ningún producto activo con id " + id + " (RN-01)"));
+                .orElseThrow(() -> new ElementoNoEncontrado("El producto no existe"));
     }
 
     private Categoria buscarCategoria(UUID id) {
         return categoriaRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ninguna categoría con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("La categoría no existe"));
     }
 
     private List<Alergeno> buscarAlergenos(List<UUID> ids) {
         List<Alergeno> alergenos = alergenoRepositorio.findAllById(ids);
         if (alergenos.size() != new HashSet<>(ids).size()) {   // un id repetido cuenta una vez
-            throw new ElementoNoEncontrado("Uno o varios alérgenos indicados no existen");
+            throw new ElementoNoEncontrado("Alguno de los alérgenos no existe");
         }
         return alergenos;
     }

@@ -28,7 +28,7 @@ public class InformeService {
             throw new IllegalArgumentException("El parámetro 'limite' debe estar entre 1 y 100");
         }
         if (hasta.isBefore(desde)) {
-            throw new IllegalArgumentException("La fecha 'hasta' no puede ser anterior a la fecha 'desde'");
+            throw new IllegalArgumentException("La fecha final no puede ser anterior a la inicial");
         }
         return productoRepositorio.obtenerProductosTop(desde, hasta, limite);
     }

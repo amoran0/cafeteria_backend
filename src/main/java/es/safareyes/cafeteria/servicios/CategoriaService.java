@@ -30,7 +30,7 @@ public class CategoriaService {
     public CategoriaResponseDto crear(String nombre) {
         String limpio = nombre.trim();
         if (categoriaRepositorio.existsByNombreIgnoreCase(limpio)) {
-            throw new ElementoDuplicado("Ya existe una categoría llamada '" + limpio + "'");
+            throw new ElementoDuplicado("Ya existe la categoría " + limpio);
         }
         Categoria categoria = new Categoria();
         categoria.setNombre(limpio);
@@ -41,7 +41,7 @@ public class CategoriaService {
         String limpio = nombre.trim();
         Categoria categoria = buscar(id);
         if (categoriaRepositorio.existsByNombreIgnoreCaseAndIdCategoriaNot(limpio, id)) {
-            throw new ElementoDuplicado("Ya existe una categoría llamada '" + limpio + "'");
+            throw new ElementoDuplicado("Ya existe la categoría " + limpio);
         }
         categoria.setNombre(limpio);
         return mapper.toDto(categoriaRepositorio.save(categoria));
@@ -58,6 +58,6 @@ public class CategoriaService {
 
     private Categoria buscar(UUID id) {
         return categoriaRepositorio.findById(id)
-                .orElseThrow(() -> new ElementoNoEncontrado("No existe ninguna categoría con id " + id));
+                .orElseThrow(() -> new ElementoNoEncontrado("La categoría no existe"));
     }
 }

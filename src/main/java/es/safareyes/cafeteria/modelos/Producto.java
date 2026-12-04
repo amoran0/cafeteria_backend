@@ -47,7 +47,6 @@ public class Producto {
     @Column(name = "iva")
     private BigDecimal iva;
 
-    // URL pública de la imagen del producto
     @Column(name = "imagen_url")
     private String imagenUrl;
 
