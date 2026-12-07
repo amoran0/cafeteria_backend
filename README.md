@@ -1,5 +1,7 @@
 # CoffeeStation, API de la cafetería
 
+> **Desplegada:** la web está publicada con Tailscale en <https://tailscale.tail53049e.ts.net>.
+
 API REST para la cafetería CoffeeStation de SafaReyes (Caso 1). Gestiona la carta (productos, categorías y alérgenos), los pedidos en barra, los cupones de descuento y los informes de ventas.
 
 Tecnologías: Java 25, Spring Boot 4, Spring Data JPA, Spring Security con JWT, MapStruct, Lombok y PostgreSQL.
@@ -64,7 +66,8 @@ Los tests (`@DataJpaTest`) usan la base de datos real con los datos del script, 
 |---|---|---|
 | ADMIN | `gerencia@cafeteria.com` | `admin123` |
 | BARISTA | `marcos.barista@cafeteria.com` | `barista123` |
-| CLIENTE | `carlos.gomez@gmail.com` | `cliente123` |
+| BARISTA | `sofia.barista@cafeteria.com` | `barista123` |
+| BARISTA | `lucia.barista@cafeteria.com` | `barista123` |
 
 Login:
 
@@ -75,6 +78,15 @@ curl -X POST http://localhost:8081/api/v1/auth/login \
 ```
 
 El `token` de la respuesta se envía en la cabecera `Authorization: Bearer <token>`. Los clientes nuevos se registran con `POST /api/v1/auth/registro`, que también devuelve un token.
+
+## Imágenes de los productos (Cloudinary)
+
+El front pide que los productos tengan foto, y todas están alojadas en Cloudinary (cuenta `trf5yom8`):
+
+- Los 49 productos del script tienen foto: el apartado 13 de `db/cafeteria.sql` rellena `imagen_url` con su URL de Cloudinary (`https://res.cloudinary.com/trf5yom8/image/upload/<nombre>.jpg`).
+- La API solo guarda la URL: `imagenUrl` va en `POST /productos` y `PUT /productos/{id}` (validada con `@URL`) y vuelve en la carta y en el detalle.
+- Al crear o editar un producto, el admin elige la foto en el front, que la sube directamente a Cloudinary con un preset unsigned (`coffee_room_productos`) y manda a la API la `secure_url` que devuelve. El API Secret nunca sale de Cloudinary.
+- Antes de subirla, el front comprueba que sea JPG, PNG o WebP y que no pase de 2 MB.
 
 ## Endpoints
 
