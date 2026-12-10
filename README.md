@@ -64,17 +64,17 @@ Los tests (`@DataJpaTest`) usan la base de datos real con los datos del script, 
 
 | Rol | Email | Contraseña |
 |---|---|---|
-| ADMIN | `gerencia@cafeteria.com` | `admin123` |
-| BARISTA | `marcos.barista@cafeteria.com` | `barista123` |
-| BARISTA | `sofia.barista@cafeteria.com` | `barista123` |
-| BARISTA | `lucia.barista@cafeteria.com` | `barista123` |
+| ADMIN | `gerencia@cafeteria.com` | `admin123!` |
+| BARISTA | `marcos.barista@cafeteria.com` | `barista123!` |
+| BARISTA | `sofia.barista@cafeteria.com` | `barista123!` |
+| BARISTA | `lucia.barista@cafeteria.com` | `barista123!` |
 
 Login:
 
 ```bash
 curl -X POST http://localhost:8081/api/v1/auth/login \
      -H "Content-Type: application/json" \
-     -d '{"email":"gerencia@cafeteria.com","password":"admin123"}'
+     -d '{"email":"gerencia@cafeteria.com","password":"admin123!"}'
 ```
 
 El `token` de la respuesta se envía en la cabecera `Authorization: Bearer <token>`. Los clientes nuevos se registran con `POST /api/v1/auth/registro`, que también devuelve un token.
